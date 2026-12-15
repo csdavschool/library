@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Energy Rush</title>
+<meta name="claude:search" content="An interactive Class 9 science worksheet on work and energy, themed as an amusement-park rollercoaster with a lightning-bolt helper called Volt and a battery score meter. Students calculate work, kinetic and potential energy, match units, sort energy types and order a hydro-power chain.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: high-energy and fun. IDEA: a theme-park ride where answers power the coaster. PICTURE: sunset sky, a looping coaster track, Volt the bolt, a battery that charges.
+   COLOUR and TYPE: tangerine, sunshine yellow, electric green; Rubik headings, Nunito text. LAYOUT: engine card with the battery beside it. */
+:root{color-scheme:light;--bg:linear-gradient(#fff7ed,#ffedd5 55%,#fed7aa) fixed;--ink:#431407;--bar:#7c2d12;--barink:#fff7ed;--card:#ffffff;--soft:#ffedd5;--acc:#ea580c;--accdark:#9a3412;--acc2:#facc15;--acc2dark:#a16207;--btnink:#3b2300;--ok:#16a34a;--bad:#dc2626;--opline:#fdba74;--opbg:#fff7ed;--mline:#7c2d12;--mbg:#fff;--mfill:linear-gradient(#bbf7d0,#22c55e);--mrad:12px;--fh:Rubik,system-ui,sans-serif;--fb:Nunito,system-ui,sans-serif;--titlec:#ea580c}
+.scene{position:fixed;left:0;right:0;bottom:0;height:220px;z-index:0;pointer-events:none}
+.scene svg{width:100%;height:100%}
+.scene .car{animation:ride 7s linear infinite;offset-path:path('M0 170 C 150 170 180 60 300 60 S 420 170 520 150 S 640 40 760 80 S 900 170 1000 120 S 1150 60 1300 90');offset-rotate:auto}
+@keyframes ride{from{offset-distance:0%}to{offset-distance:100%}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="scene" aria-hidden="true"><svg viewBox="0 0 1300 220" preserveAspectRatio="none"><path d="M0 170 C 150 170 180 60 300 60 S 420 170 520 150 S 640 40 760 80 S 900 170 1000 120 S 1150 60 1300 90" fill="none" stroke="#c2410c" stroke-width="7" opacity=".55"/><g class="car"><rect x="-16" y="-14" width="32" height="14" rx="4" fill="#facc15"/><circle cx="-8" cy="2" r="4" fill="#431407"/><circle cx="8" cy="2" r="4" fill="#431407"/></g></svg></div>
+<script>
+window.WS={title:'Energy Rush',cls:'Std 9',subject:'Science',topic:'Work and Energy',lang:'en-US',
+ intro:"Zzzap! I'm Volt. Every right answer charges our battery and keeps the coaster rolling. Take g = 10 m/s² today.",
+ nudge:'Think force, distance and motion!',
+ ui:{start:'Start the ride',meter:'Battery'},
+ meterIcon:'<svg class="mi" viewBox="0 0 40 40" aria-hidden="true"><path d="M23 2L8 23h10l-3 15 17-22H21z" fill="#facc15" stroke="#7c2d12" stroke-width="2" stroke-linejoin="round"/></svg>',
+ confetti:['#facc15','#ea580c','#22c55e','#fb7185','#38bdf8'],
+ helper:'<svg class="hlp" viewBox="0 0 70 84" aria-hidden="true"><path d="M42 2L12 46h20l-8 36 36-46H40z" fill="#facc15" stroke="#7c2d12" stroke-width="3" stroke-linejoin="round"/><ellipse class="eye" cx="30" cy="40" rx="3.5" ry="4.5" fill="#431407"/><ellipse class="eye" cx="42" cy="40" rx="3.5" ry="4.5" fill="#431407"/><path d="M30 49q6 5 12 0" stroke="#431407" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>',
+ endPerfect:'Fully charged! You rode the whole coaster. Energy expert!',endGood:'Great energy! One more ride to charge it to the top.',endTry:'Energy is never lost, and neither is a learner. Try again!',
+ endTitle:(s,n)=>'Battery charged: '+s+' / '+n,
+ questions:[
+  {k:'num',q:'A force of 20 N pushes a box 5 m in the direction of the force. How much work is done?',unit:'J',a:100,hint:'Work = force × displacement = 20 × 5.',yes:'Correct! W = F × s = 100 J.'},
+  {k:'tf',q:'You do work on a wall when you push it hard but it does not move.',a:false,hint:'Work needs a displacement. Did the wall move?',yes:'Right! No displacement means no work is done.'},
+  {k:'match',q:'Match each quantity to its unit.',pairs:[['Work','joule (J)'],['Power','watt (W)'],['Force','newton (N)'],['Commercial unit of energy','kilowatt hour (kWh)']],hint:'The electricity bill uses the commercial unit.',yes:'All units matched!'},
+  {k:'num',q:'A ball of mass 2 kg moves at 4 m/s. What is its kinetic energy?',unit:'J',a:16,hint:'KE = ½ mv² = ½ × 2 × 4 × 4.',yes:'Yes! ½ × 2 × 16 = 16 J.'},
+  {k:'sort',q:'Sort: is the energy mainly kinetic or potential?',bins:['Kinetic energy','Potential energy'],items:[['A rolling ball',0],['A flowing river',0],['A running athlete',0],['A book on a high shelf',1],['A stretched bow',1],['Water stored in a dam',1]],hint:'Moving things have kinetic energy; stored, raised or stretched things have potential energy.',yes:'Perfectly sorted!'},
+  {k:'order',q:'Put the energy changes in a hydro-power station in order.',items:['Water is stored high up in the dam (potential energy)','Water rushes down the pipes (kinetic energy)','The fast water spins the turbine','The generator turns it into electrical energy'],hint:'Start with the water sitting high in the dam.',yes:'That is exactly how a dam makes electricity!'},
+  {k:'tap',q:'A 1 kg object is lifted to a height of 10 m. What is its potential energy? (g = 10 m/s²)',opts:['10 J','100 J','1000 J'],a:1,hint:'PE = mgh = 1 × 10 × 10.',yes:'Yes! mgh = 100 J.'},
+  {k:'tap',q:'Which statement is the law of conservation of energy?',opts:['Energy can neither be created nor destroyed, only changed from one form to another','Energy is always lost as heat','Energy can be created by machines'],a:0,hint:'Energy only changes its form.',yes:'Exactly! The total energy stays the same.'}
+ ]};
+</script>
+<script src="engine.js"></script>
+</body></html>

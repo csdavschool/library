@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shape Space Station</title>
+<meta name="claude:search" content="An interactive Class 9 maths worksheet on surface areas and volumes of spheres, cones and hemispheres, set on a space station with a robot helper called Orbit and a rocket-fuel score meter. Students tap answers, key in sums, match formulas, sort units and order steps.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cool, confident, a little sci-fi for a 14-year-old. IDEA: a space-station mission log. PICTURE: stars, a ringed planet, robot Orbit, a rocket-fuel gauge.
+   COLOUR and TYPE: deep navy, cyan, hot pink; Space Grotesk headings, Nunito text. LAYOUT: engine card with the fuel gauge beside it. */
+:root{color-scheme:dark;--bg:radial-gradient(ellipse at 70% 0%,#26306b,#0b1026 60%) fixed;--ink:#eaf0ff;--bar:#070b1c;--barink:#eaf0ff;--card:#141b3d;--cardink:#eaf0ff;--soft:#222b5a;--acc:#22d3ee;--accdark:#0e7490;--btnink2:#04202a;--acc2:#f472b6;--acc2dark:#9d174d;--btnink:#2a0716;--ok:#16a34a;--bad:#f43f5e;--badbg:#3b1020;--opline:#3a4790;--opbg:#1a2252;--mline:#22d3ee;--mbg:#0b1026;--mfill:linear-gradient(#fde047,#f97316 60%,#ef4444);--fh:"Space Grotesk",system-ui,sans-serif;--fb:Nunito,system-ui,sans-serif;--titlec:#22d3ee;--shadow:0 0 0 2px #2a3577,0 30px 60px rgba(0,0,0,.45)}
+.scene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.scene i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2}}
+.scene .pl{position:absolute;right:-60px;bottom:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f9a8d4,#7c3aed 60%,#2e1065);box-shadow:0 0 80px rgba(124,58,237,.5)}
+.scene .ring{position:absolute;right:-130px;bottom:40px;width:400px;height:80px;border-radius:50%;border:6px solid rgba(34,211,238,.45);transform:rotate(-18deg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="scene" aria-hidden="true"><span class="pl"></span><span class="ring"></span></div>
+<script>
+{const sc=document.querySelector('.scene');for(let k=0;k<70;k++){const s=document.createElement('i');s.style.left=(k*53%100)+'%';s.style.top=(k*37%100)+'%';s.style.animationDelay=(k%10)/3+'s';sc.append(s)}}
+window.WS={title:'Shape Space Station',cls:'Std 9',subject:'Maths',topic:'Surface Areas and Volumes',lang:'en-US',
+ intro:"Welcome aboard, cadet! I'm Orbit. Solve 8 shape missions to fuel our rocket. Use π = 22/7 unless I say otherwise.",
+ nudge:'Mission control is watching. You can do this!',
+ ui:{start:'Start the mission',meter:'Rocket fuel'},
+ meterIcon:'<svg class="mi" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3c7 6 9 14 7 23H13C11 17 13 9 20 3z" fill="#e2e8f0"/><circle cx="20" cy="15" r="4" fill="#22d3ee"/><path d="M13 26l-5 6 6-1zM27 26l5 6-6-1z" fill="#f472b6"/><path d="M16 27h8l-4 9z" fill="#f97316"/></svg>',
+ confetti:['#22d3ee','#f472b6','#fde047','#a78bfa','#ffffff'],
+ helper:'<svg class="hlp" viewBox="0 0 70 80" aria-hidden="true"><line x1="35" y1="4" x2="35" y2="16" stroke="#94a3b8" stroke-width="3"/><circle cx="35" cy="4" r="4" fill="#f472b6"/><rect x="10" y="16" width="50" height="38" rx="12" fill="#cbd5e1"/><rect x="16" y="23" width="38" height="22" rx="8" fill="#0b1026"/><ellipse class="eye" cx="27" cy="34" rx="4" ry="5" fill="#22d3ee"/><ellipse class="eye" cx="43" cy="34" rx="4" ry="5" fill="#22d3ee"/><rect x="18" y="56" width="34" height="18" rx="6" fill="#94a3b8"/><circle cx="35" cy="65" r="4" fill="#fde047"/></svg>',
+ endPerfect:'Full tank! The rocket has launched. You are a geometry ace!',endGood:'Great flying! A few more missions and you will reach the stars.',endTry:'Every astronaut practises. Shall we refuel and try again?',
+ endTitle:(s,n)=>'Fuel collected: '+s+' / '+n,
+ questions:[
+  {k:'tap',q:'What is the surface area of a sphere of radius 7 cm?',opts:['616 cm²','154 cm²','1232 cm²'],a:0,hint:'Surface area = 4πr² = 4 × 22/7 × 7 × 7.',yes:'Spot on! 4 × 22/7 × 49 = 616 cm².'},
+  {k:'num',q:'A cone has radius 7 cm and height 6 cm. What is its volume?',unit:'cm³',a:308,hint:'Volume = ⅓ πr²h = ⅓ × 22/7 × 49 × 6.',yes:'Correct! ⅓ × 22/7 × 49 × 6 = 308 cm³.'},
+  {k:'num',q:'A cone has radius 6 cm and height 8 cm. Find its slant height.',unit:'cm',a:10,hint:'l = √(r² + h²) = √(36 + 64).',yes:'Yes! √100 = 10 cm.'},
+  {k:'match',q:'Match each measure to its formula.',pairs:[['Surface area of a sphere','4πr²'],['Volume of a cone','⅓ πr²h'],['Total surface area of a hemisphere','3πr²'],['Volume of a sphere','⁴⁄₃ πr³']],hint:'A hemisphere has a curved part (2πr²) and a flat circle (πr²).',yes:'All four formulas locked in!'},
+  {k:'tf',q:'The volume of a hemisphere is half the volume of a sphere with the same radius.',a:true,hint:'A hemisphere is exactly half a sphere.',yes:'True! ⅔ πr³ is half of ⁴⁄₃ πr³.'},
+  {k:'sort',q:'Sort these units into area and volume.',bins:['Area units','Volume units'],items:[['cm²',0],['m²',0],['km²',0],['cm³',1],['m³',1],['litre',1]],hint:'Squared units measure flat space; cubed units and litres measure space inside.',yes:'Perfectly sorted!'},
+  {k:'order',q:'Put the steps in order to find the curved surface area of a cone when you know r and h.',items:['Find the slant height: l = √(r² + h²)','Write the formula: CSA = πrl','Put in the values of r and l','Calculate and write the units (cm²)'],hint:'You need the slant height before you can use πrl.',yes:'Flawless procedure, cadet!'},
+  {k:'tap',q:'Find the total surface area of a solid hemisphere of radius 7 cm.',opts:['308 cm²','462 cm²','616 cm²'],a:1,hint:'TSA = 3πr² = 3 × 22/7 × 49.',yes:'Yes! 3 × 154 = 462 cm².'}
+ ]};
+</script>
+<script src="engine.js"></script>
+</body></html>

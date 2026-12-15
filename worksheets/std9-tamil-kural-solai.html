@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ta"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>குறள் சோலை</title>
+<meta name="claude:search" content="An interactive Class 9 Tamil worksheet with Thirukkural, opposites, synonyms and nouns and verbs, set in a peacock garden with a peacock helper called Mayil and flowers that bloom as a score. Students complete a kural, match opposite words, sort nouns and verbs and order a kural line, all in Tamil.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Catamaran:wght@700;800&family=Hind+Madurai:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: gentle, classical, joyful. IDEA: a garden of kurals where learning makes flowers bloom. PICTURE: palm-leaf manuscript card, leafy vines, Mayil the peacock, a flower meter.
+   COLOUR and TYPE: peacock green and blue, temple gold, lotus pink; Catamaran headings, Hind Madurai text (both Tamil). LAYOUT: engine card like a palm leaf with the flower meter beside it. */
+:root{color-scheme:light;--bg:radial-gradient(ellipse at 20% 0%,#bbf7d0,#ecfdf5 50%,#e0f2fe) fixed;--ink:#063b2f;--bar:#064e3b;--barink:#ecfdf5;--card:linear-gradient(#fffbeb,#fef3c7);--soft:#d1fae5;--acc:#047857;--accdark:#064e3b;--acc2:#eab308;--acc2dark:#a16207;--btnink:#2a1f00;--ok:#15803d;--bad:#be123c;--opline:#a7f3d0;--opbg:#fffef8;--mline:#064e3b;--mbg:#fff;--mfill:linear-gradient(#fbcfe8,#db2777);--rad:40px 12px 40px 12px;--fh:Catamaran,system-ui,sans-serif;--fb:"Hind Madurai",system-ui,sans-serif;--titlec:#047857;--cardborder:2px solid #d6b65a}
+.scene{position:fixed;inset:0;z-index:0;pointer-events:none}
+.scene svg{position:absolute;width:220px;height:220px;opacity:.5}
+.scene .v1{left:-40px;bottom:-30px}.scene .v2{right:-50px;top:80px;transform:scaleX(-1)}
+.scene .lf{animation:lf 4s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom left}
+@keyframes lf{50%{transform:rotate(-6deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="scene" aria-hidden="true">
+ <svg class="v1" viewBox="0 0 200 200"><path d="M10 200 Q60 120 40 40" stroke="#15803d" stroke-width="5" fill="none"/><g fill="#22c55e"><ellipse class="lf" cx="50" cy="150" rx="26" ry="10" transform="rotate(-30 50 150)"/><ellipse class="lf" cx="30" cy="110" rx="24" ry="9" transform="rotate(30 30 110)"/><ellipse class="lf" cx="50" cy="70" rx="22" ry="9" transform="rotate(-35 50 70)"/></g><circle cx="40" cy="38" r="10" fill="#db2777"/></svg>
+ <svg class="v2" viewBox="0 0 200 200"><path d="M10 200 Q60 120 40 40" stroke="#15803d" stroke-width="5" fill="none"/><g fill="#22c55e"><ellipse class="lf" cx="50" cy="150" rx="26" ry="10" transform="rotate(-30 50 150)"/><ellipse class="lf" cx="30" cy="110" rx="24" ry="9" transform="rotate(30 30 110)"/></g><circle cx="40" cy="38" r="10" fill="#eab308"/></svg>
+</div>
+<script>
+window.WS={title:'குறள் சோலை',cls:'Std 9',subject:'Tamil',topic:'திருக்குறள் · சொல்வளம்',lang:'ta-IN',
+ intro:'வணக்கம்! நான் மயில். குறள் சோலையில் 8 கேள்விகளுக்கு விடை சொல்லுங்கள். ஒவ்வொரு சரியான விடைக்கும் ஒரு மலர் மலரும்!',
+ nudge:'நன்றாகப் படித்து, யோசித்து விடை சொல்லுங்கள்.',
+ ui:{start:'சோலைக்குள் செல்வோம்',next:'அடுத்து',score:'என் மதிப்பெண்',again:'மீண்டும் முயல்க',print:'தாளில் அச்சிடு',check:'சரிபார்',clear:'அழி',done:'முடிந்தது',tru:'சரி',fal:'தவறு',question:'வினா',of:'/',more:'இன்னும் கொஞ்சம் எழுதுங்கள்!',meter:'மலர்கள்',name:'பெயர்',date:'தேதி',printNote:'அச்சிடும் வசதி பள்ளி இணையதளத்தில் வேலை செய்யும்.'},
+ meterIcon:'<svg class="mi" viewBox="0 0 40 40" aria-hidden="true"><g fill="#db2777"><ellipse cx="20" cy="11" rx="6" ry="9"/><ellipse cx="11" cy="20" rx="9" ry="6"/><ellipse cx="29" cy="20" rx="9" ry="6"/><ellipse cx="20" cy="29" rx="6" ry="9"/></g><circle cx="20" cy="20" r="5" fill="#eab308"/></svg>',
+ confetti:['#db2777','#eab308','#22c55e','#0ea5e9','#7c3aed'],
+ helper:'<svg class="hlp" viewBox="0 0 80 90" aria-hidden="true"><g opacity=".95">'+[0,1,2,3,4].map(k=>{const a=-60+k*30,r=a*Math.PI/180,x=40+Math.sin(r)*32,y=60-Math.cos(r)*32;return `<line x1="40" y1="60" x2="${x}" y2="${y}" stroke="#15803d" stroke-width="3"/><circle cx="${x}" cy="${y}" r="8" fill="#0ea5e9" stroke="#15803d" stroke-width="2"/><circle cx="${x}" cy="${y}" r="3.5" fill="#eab308"/>`}).join('')+'</g><ellipse cx="40" cy="66" rx="14" ry="18" fill="#1d4ed8"/><circle cx="40" cy="42" r="11" fill="#2563eb"/><path d="M40 30l-3-8M40 30l3-8M40 30v-9" stroke="#1d4ed8" stroke-width="2"/><circle cx="37" cy="22" r="2" fill="#eab308"/><circle cx="43" cy="22" r="2" fill="#eab308"/><circle cx="40" cy="21" r="2" fill="#eab308"/><ellipse class="eye" cx="36" cy="41" rx="2.6" ry="3.4" fill="#fff"/><ellipse class="eye" cx="44" cy="41" rx="2.6" ry="3.4" fill="#fff"/><path d="M38 47l2 4 2-4z" fill="#eab308"/></svg>',
+ endPerfect:'அருமை! சோலை முழுவதும் மலர்ந்தது. நீங்கள் குறள் வல்லவர்!',endGood:'நன்று! மீண்டும் முயன்று எல்லா மலர்களையும் மலரச் செய்யுங்கள்.',endTry:'பரவாயில்லை! கற்க கசடற. மீண்டும் முயல்வோமா?',
+ endTitle:(s,n)=>'மலர்ந்த மலர்கள்: '+s+' / '+n,
+ questions:[
+  {k:'tap',q:'குறளை நிறைவு செய்க: அகர முதல எழுத்தெல்லாம் ஆதி <span class="blank">____</span> முதற்றே உலகு.',opts:['பகவன்','கடவுள்','இறைவன்'],a:0,hint:'இது திருக்குறளின் முதல் குறள்.',yes:'சரி! "ஆதி பகவன் முதற்றே உலகு".'},
+  {k:'tf',q:'திருக்குறளை எழுதியவர் திருவள்ளுவர்.',a:true,hint:'அவரை "பொய்யாமொழிப் புலவர்" என்றும் அழைப்பர்.',yes:'சரி! திருக்குறளை இயற்றியவர் திருவள்ளுவர்.'},
+  {k:'num',q:'திருக்குறளில் மொத்தம் எத்தனை குறட்பாக்கள் உள்ளன?',a:1330,hint:'133 அதிகாரங்கள், ஒவ்வொன்றிலும் 10 குறள்கள்.',yes:'சரி! 133 × 10 = 1330 குறட்பாக்கள்.'},
+  {k:'match',q:'எதிர்ச்சொற்களைப் பொருத்துக.',pairs:[['பகல்','இரவு'],['வெற்றி','தோல்வி'],['இன்பம்','துன்பம்'],['உயர்வு','தாழ்வு']],hint:'ஒவ்வொரு சொல்லுக்கும் எதிர்ப் பொருள் தரும் சொல்லைத் தேடுங்கள்.',yes:'அருமை! எல்லா எதிர்ச்சொற்களும் சரி.'},
+  {k:'tap',q:'"கதிரவன்" என்ற சொல்லின் பொருள் என்ன?',opts:['சூரியன்','நிலா','மேகம்'],a:0,hint:'காலையில் கிழக்கே உதிப்பது.',yes:'சரி! கதிரவன் என்றால் சூரியன்.'},
+  {k:'sort',q:'பெயர்ச்சொல், வினைச்சொல் எனப் பிரித்திடுக.',bins:['பெயர்ச்சொல்','வினைச்சொல்'],items:[['புத்தகம்',0],['பள்ளி',0],['மரம்',0],['எழுது',1],['பாடு',1],['சிரி',1]],hint:'ஒரு பொருளின் பெயர் பெயர்ச்சொல்; ஒரு செயலைக் குறிப்பது வினைச்சொல்.',yes:'நன்றாகப் பிரித்தீர்கள்!'},
+  {k:'order',q:'குறளின் முதல் அடியைச் சரியான வரிசையில் அமைக்க.',items:['கற்க','கசடறக்','கற்பவை','கற்றபின்'],hint:'"கற்க" என்று தொடங்குகிறது.',yes:'சரி! கற்க கசடறக் கற்பவை கற்றபின் நிற்க அதற்குத் தக.'},
+  {k:'tap',q:'"நிலா" என்பதற்கு இணையான சொல் எது?',opts:['திங்கள்','கதிரவன்','வானம்'],a:0,hint:'இது வாரத்தின் ஒரு நாளின் பெயரிலும் வருகிறது.',yes:'சரி! நிலா = திங்கள்.'}
+ ]};
+</script>
+<script src="engine.js"></script>
+</body></html>

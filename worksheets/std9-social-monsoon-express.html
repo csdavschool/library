@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monsoon Express</title>
+<meta name="claude:search" content="An interactive Class 9 social science (geography) worksheet on India's climate, themed as a train journey across the country with a cloud helper called Megh and a rain-gauge score meter. Students identify monsoons, match local winds, order the seasons, sort climate factors and write about the monsoon in Chennai.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Mukta:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: adventurous travel diary. IDEA: a train journey through India's seasons. PICTURE: green hills, a little train chugging, clouds drifting, Megh the cloud, a rain gauge.
+   COLOUR and TYPE: monsoon teal, paddy green, mango yellow; Poppins headings, Mukta text. LAYOUT: engine card with the rain gauge beside it. */
+:root{color-scheme:light;--bg:linear-gradient(#e0f7fa,#f0fdf4 60%,#dcfce7) fixed;--ink:#123c38;--bar:#134e4a;--barink:#ecfeff;--card:#fffef6;--soft:#ccfbf1;--acc:#0f766e;--accdark:#134e4a;--acc2:#f59e0b;--acc2dark:#b45309;--btnink:#2a1a00;--ok:#15803d;--bad:#b91c1c;--opline:#99f6e4;--opbg:#f0fdfa;--mline:#0f766e;--mbg:#fff;--mfill:linear-gradient(#7dd3fc,#0369a1);--mrad:8px 8px 30px 30px;--fh:Poppins,system-ui,sans-serif;--fb:Mukta,system-ui,sans-serif;--titlec:#0f766e}
+.scene{position:fixed;left:0;right:0;bottom:0;height:170px;z-index:0;pointer-events:none;overflow:hidden}
+.scene svg:first-child{position:absolute;bottom:0;width:100%;height:100%}
+.train{position:absolute;bottom:22px;left:-200px;animation:chug 16s linear infinite}
+@keyframes chug{to{transform:translateX(calc(100vw + 260px))}}
+.cloud{position:fixed;top:90px;left:-160px;z-index:0;opacity:.7;animation:drift 40s linear infinite;pointer-events:none}
+@keyframes drift{to{transform:translateX(calc(100vw + 200px))}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg class="cloud" width="150" height="60" viewBox="0 0 150 60" aria-hidden="true"><g fill="#fff"><ellipse cx="50" cy="38" rx="40" ry="20"/><ellipse cx="85" cy="28" rx="34" ry="24"/><ellipse cx="115" cy="40" rx="28" ry="18"/></g></svg>
+<div class="scene" aria-hidden="true"><svg viewBox="0 0 1200 170" preserveAspectRatio="none"><path d="M0 90 Q150 30 300 80 T600 70 T900 85 T1200 60 V170 H0z" fill="#86efac"/><path d="M0 130 Q200 100 400 125 T800 120 T1200 115 V170 H0z" fill="#22c55e"/><rect x="0" y="148" width="1200" height="4" fill="#78350f"/></svg>
+<svg class="train" width="190" height="40" viewBox="0 0 190 40"><rect x="0" y="8" width="52" height="24" rx="5" fill="#b91c1c"/><rect x="56" y="12" width="40" height="20" rx="4" fill="#0f766e"/><rect x="100" y="12" width="40" height="20" rx="4" fill="#f59e0b"/><rect x="144" y="12" width="40" height="20" rx="4" fill="#0f766e"/><g fill="#1f2937"><circle cx="12" cy="34" r="5"/><circle cx="40" cy="34" r="5"/><circle cx="68" cy="34" r="4"/><circle cx="86" cy="34" r="4"/><circle cx="112" cy="34" r="4"/><circle cx="130" cy="34" r="4"/><circle cx="156" cy="34" r="4"/><circle cx="174" cy="34" r="4"/></g><rect x="36" y="0" width="8" height="10" fill="#1f2937"/></svg></div>
+<script>
+window.WS={title:'Monsoon Express',cls:'Std 9',subject:'Social Science',topic:'Geography · Climate',lang:'en-US',
+ intro:"All aboard! I'm Megh, a little rain cloud. Let's ride across India and fill our rain gauge with 8 right answers.",
+ nudge:'Look out of the window and think about the weather!',
+ ui:{start:'Board the train',meter:'Rain gauge'},
+ meterIcon:'<svg class="mi" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="16" rx="14" ry="9" fill="#e0f2fe"/><g stroke="#0369a1" stroke-width="2.4" stroke-linecap="round"><line x1="13" y1="28" x2="11" y2="34"/><line x1="20" y1="28" x2="18" y2="36"/><line x1="27" y1="28" x2="25" y2="34"/></g></svg>',
+ confetti:['#0ea5e9','#22c55e','#f59e0b','#14b8a6','#ffffff'],
+ helper:'<svg class="hlp" viewBox="0 0 80 70" aria-hidden="true"><g fill="#f8fafc" stroke="#94a3b8" stroke-width="2"><ellipse cx="28" cy="38" rx="22" ry="16"/><ellipse cx="48" cy="28" rx="20" ry="18"/><ellipse cx="60" cy="40" rx="16" ry="13"/></g><ellipse cx="44" cy="40" rx="24" ry="11" fill="#f8fafc"/><ellipse class="eye" cx="36" cy="36" rx="3.5" ry="4.5" fill="#123c38"/><ellipse class="eye" cx="52" cy="36" rx="3.5" ry="4.5" fill="#123c38"/><path d="M38 45q6 5 12 0" stroke="#123c38" stroke-width="2.6" fill="none" stroke-linecap="round"/><g stroke="#0ea5e9" stroke-width="2.6" stroke-linecap="round"><line x1="30" y1="58" x2="28" y2="66"/><line x1="46" y1="58" x2="44" y2="66"/><line x1="60" y1="56" x2="58" y2="64"/></g></svg>',
+ endPerfect:'The rain gauge is full! You know India\'s climate inside out.',endGood:'A good monsoon! One more trip to fill it to the brim.',endTry:'Even the monsoon comes back every year. Let\'s ride again!',
+ endTitle:(s,n)=>'Rain collected: '+s+' / '+n,
+ questions:[
+  {k:'tap',q:'Which monsoon brings most of India\'s rainfall?',opts:['The south-west monsoon','The north-east monsoon','Western disturbances'],a:0,hint:'It arrives in Kerala in early June.',yes:'Correct! The south-west monsoon brings most of the rain.'},
+  {k:'tf',q:'The Tamil Nadu coast gets a large share of its rain in October and November from the retreating (north-east) monsoon.',a:true,hint:'Think about when Chennai gets heavy rain.',yes:'True! That is why Chennai is so rainy in October and November.'},
+  {k:'match',q:'Match each local weather to what it is.',pairs:[['Loo','Hot, dry summer wind in the northern plains'],['Mango showers','Pre-monsoon showers in Kerala and Karnataka'],['Kaal Baisakhi','Evening thunderstorms in West Bengal'],['Western disturbances','Winter rain in north-west India']],hint:'Mango showers help mangoes ripen; Kaal Baisakhi means "calamity of the month of Baisakh".',yes:'You matched every wind and shower!'},
+  {k:'order',q:'Put India\'s four seasons in order, starting from December.',items:['Cold weather season','Hot weather season','Advancing monsoon (south-west monsoon)','Retreating monsoon'],hint:'December to February is cold, then summer arrives.',yes:'Perfect order of the seasons!'},
+  {k:'sort',q:'Sort: which of these control a place\'s climate?',bins:['Controls climate','Does not control climate'],items:[['Latitude',0],['Altitude',0],['Distance from the sea',0],['Pressure and winds',0],['Population',1],['Language spoken',1]],hint:'Climate depends on nature and geography, not on people.',yes:'Well sorted, geographer!'},
+  {k:'tap',q:'Which place receives the highest average rainfall in the world?',opts:['Mawsynram','Jaisalmer','Leh'],a:0,hint:'It is in Meghalaya.',yes:'Yes! Mawsynram in Meghalaya.'},
+  {k:'tf',q:'Places near the sea usually have an extreme climate with very hot summers and very cold winters.',a:false,hint:'The sea keeps nearby places mild.',yes:'Right! The sea gives coastal places a moderate climate.'},
+  {k:'write',q:'In 2 or 3 sentences, write how the monsoon affects life in Chennai.',ph:'Think about farming, water, school days and floods…',min:8,hint:'Write at least 8 words.',yes:'Lovely observation! The monsoon touches every part of our lives.',say:'There is no single right answer. Write what you see around you!'}
+ ],
+ ui2:null};
+window.WS.ui.more='Write a little more: at least 8 words!';
+</script>
+<script src="engine.js"></script>
+</body></html>

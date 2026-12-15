@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Newsroom</title>
+<meta name="claude:search" content="An interactive Class 9 English grammar worksheet on reported (indirect) speech, styled like a bold newspaper and comic page with a parrot reporter called Echo and an ink-bottle score meter. Students convert sentences, match time and place words, order a reported sentence and sort reporting verbs.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@700;800&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: punchy newsroom, comic-strip energy. IDEA: a newspaper office where you report what people said. PICTURE: newsprint columns, thick black comic borders, Echo the parrot reporter, an ink bottle.
+   COLOUR and TYPE: newsprint cream, ink black, headline red, highlighter yellow; Bitter headings, Inter text. LAYOUT: engine card as a comic panel. */
+:root{color-scheme:light;--bg:repeating-linear-gradient(90deg,transparent 0 238px,rgba(17,17,17,.08) 238px 240px),#f3efe6;--ink:#111;--bar:#111;--barink:#fff;--card:#fffdf8;--soft:#fef3c7;--acc:#e11d48;--accdark:#111;--acc2:#fde047;--acc2dark:#111;--btnink:#111;--ok:#15803d;--bad:#e11d48;--opline:#111;--opbg:#fff;--mline:#111;--mbg:#fff;--mfill:repeating-linear-gradient(0deg,#111 0 6px,#1f2937 6px 12px);--rad:6px;--oprad:6px;--mrad:6px;--fh:Bitter,Georgia,serif;--fb:Inter,system-ui,sans-serif;--titlec:#111;--shadow:8px 8px 0 #111;--cardborder:3px solid #111}
+.wcard::before{content:"";position:absolute;top:-14px;right:22px;padding:4px 12px;background:#e11d48;color:#fff;font:800 13px Inter;letter-spacing:.1em}
+.wcard::before{content:"EXTRA! EXTRA!"}
+.op{box-shadow:4px 4px 0 #111}
+.scene{position:fixed;left:-40px;bottom:-30px;z-index:0;pointer-events:none;font:800 160px/1 Bitter,serif;color:rgba(17,17,17,.05);transform:rotate(-8deg);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="scene" aria-hidden="true">"he said that…"</div>
+<script>
+window.WS={title:'The Newsroom',cls:'Std 9',subject:'English',topic:'Grammar · Reported Speech',lang:'en-US',
+ intro:"Squawk! I'm Echo, star reporter. People tell me things and I report them correctly. Help me file 8 stories!",
+ nudge:'Who said it, when, and where? Report it right!',
+ ui:{start:'Start reporting',meter:'Ink'},
+ meterIcon:'<svg class="mi" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 14h16v18a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4z" fill="#111"/><rect x="15" y="6" width="10" height="8" fill="#e11d48"/><path d="M24 3l10-2-6 10" fill="#fde047" stroke="#111" stroke-width="1.5"/></svg>',
+ confetti:['#111','#e11d48','#fde047','#ffffff','#9ca3af'],
+ helper:'<svg class="hlp" viewBox="0 0 70 84" aria-hidden="true"><path d="M30 80c-4-10 0-18 6-22" stroke="#15803d" stroke-width="6" fill="none"/><ellipse cx="38" cy="50" rx="20" ry="24" fill="#22c55e" stroke="#111" stroke-width="3"/><circle cx="36" cy="24" r="17" fill="#22c55e" stroke="#111" stroke-width="3"/><path d="M48 22q14 2 10 14q-6-4-12-4z" fill="#fde047" stroke="#111" stroke-width="3" stroke-linejoin="round"/><circle cx="36" cy="22" r="7" fill="#fff" stroke="#111" stroke-width="2"/><ellipse class="eye" cx="38" cy="22" rx="3" ry="4" fill="#111"/><path d="M24 48q10 12 26 6" stroke="#15803d" stroke-width="4" fill="none"/><rect x="14" y="2" width="22" height="10" rx="2" fill="#e11d48" stroke="#111" stroke-width="2.5"/><text x="25" y="10" font-size="7" font-family="Inter" font-weight="800" fill="#fff" text-anchor="middle">PRESS</text></svg>',
+ endPerfect:'Front page! Every story reported perfectly. Editor-in-chief material!',endGood:'Good reporting! Check a few facts and you will make the headline.',endTry:'Every reporter has a rough day. Let\'s file the stories again!',
+ endTitle:(s,n)=>'Stories filed: '+s+' / '+n,
+ questions:[
+  {k:'tap',q:'He said, "I am tired." Which is the correct reported speech?',opts:['He said that he was tired.','He said that I am tired.','He said that he is tired yesterday.'],a:0,hint:'Change "I" to "he" and move the tense one step back: am → was.',yes:'Correct! am → was, I → he.'},
+  {k:'match',q:'Match each word to how it changes in reported speech.',pairs:[['today','that day'],['tomorrow','the next day'],['here','there'],['now','then']],hint:'The words move away in time and place from the speaker.',yes:'All time and place words changed correctly!'},
+  {k:'tf',q:'In reported speech, "will" usually changes to "would".',a:true,hint:'Will → would, can → could, may → might.',yes:'True! Will becomes would.'},
+  {k:'tap',q:'She said to me, "Where do you live?"',opts:['She asked me where I lived.','She said me where do you live.','She asked me where did I live.'],a:0,hint:'Use "asked", and turn the question into a statement word order.',yes:'Yes! Questions become statements: where I lived.'},
+  {k:'order',q:'Tap the parts in order to make the reported sentence.',items:['The teacher','told us','that the exam','was on Monday.'],hint:'Start with who is speaking.',yes:'Perfectly reported!'},
+  {k:'sort',q:'Sort the reporting verbs: which are used for statements and which for questions?',bins:['For statements','For questions'],items:[['said',0],['told',0],['replied',0],['asked',1],['enquired',1],['wondered',1]],hint:'Questions need verbs that show someone wanted to know.',yes:'Great sorting, reporter!'},
+  {k:'tap',q:'"Please sit down," said the teacher.',opts:['The teacher requested us to sit down.','The teacher said please sit down to us.','The teacher asked that sit down.'],a:0,hint:'Polite commands use requested / asked + to + verb.',yes:'Correct! Requests become "requested … to".'},
+  {k:'tap',q:'Arjun said, "I will play cricket tomorrow."',opts:['Arjun said that he would play cricket the next day.','Arjun said that he will play cricket tomorrow.','Arjun said that I would play cricket the next day.'],a:0,hint:'Three changes: I → he, will → would, tomorrow → the next day.',yes:'Headline-worthy! All three changes made.'}
+ ]};
+</script>
+<script src="engine.js"></script>
+</body></html>

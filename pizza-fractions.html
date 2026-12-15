@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pizza Fractions</title>
+<meta name="claude:search" content="An animated, interactive picture book for Class 3 children that teaches fractions with pizza. Drawn characters blink, wave and react while children cut steaming pizzas into halves and quarters, eat flying slices, colour their own fractions, see that two quarters make a half and try a quiz with confetti. Pages flip like a real book, with read-aloud and sounds; part of a school virtual library.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, playful, sure of itself; a picture book a Class 3 child can open alone.
+   IDEA: a real storybook whose pages flip in 3D, every page a different bright colour.
+   PICTURE: a big steaming pizza and drawn children who blink, wave and cheer on every page.
+   COLOUR and TYPE: tomato red, cheese yellow, basil green, sky teal; Baloo 2 headings, Nunito text.
+   LAYOUT: one book centred on a dark table, picture and words side by side, stacking on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#2b2340,#15111f);--ink:#1f1a17;--red:#e8432f;--yel:#ffc93c;--grn:#2e9e5b;--teal:#17a2b8;--paper:#fffaf0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg) radial-gradient(ellipse at 50% 0%,rgba(255,201,60,.18),transparent 60%);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+h1,h2{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.book{position:relative;flex:1;display:flex;flex-direction:column;width:min(1120px,100% - 24px);margin:12px auto;border-radius:22px;overflow:hidden;background:#3a2f22;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.pages{position:relative;flex:1;perspective:2400px;perspective-origin:0 50%}
+.pg{position:absolute;inset:0;visibility:hidden;overflow-y:auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,40px);padding:clamp(20px,4vw,52px);background:var(--c);transform-origin:0 50%;backface-visibility:hidden;box-shadow:inset 16px 0 20px -12px rgba(0,0,0,.28)}
+.pg.on{visibility:visible;z-index:2}.pg.under{visibility:visible;z-index:1}
+.pg.out{visibility:visible;z-index:3;animation:flipOut .85s cubic-bezier(.5,0,.6,1) forwards}
+.pg.in{visibility:visible;z-index:3;animation:flipIn .85s cubic-bezier(.3,.3,.4,1) forwards}
+@keyframes flipOut{0%{transform:rotateY(0)}100%{transform:rotateY(-115deg);filter:brightness(.55)}}
+@keyframes flipIn{0%{transform:rotateY(-115deg);filter:brightness(.55)}100%{transform:rotateY(0)}}
+.pic{display:grid;place-items:center;gap:14px;position:relative}
+.txt{display:grid;gap:14px;align-content:center}
+.txt h2{font-size:clamp(32px,4.4vw,50px)}
+.txt p{margin:0;font-size:clamp(17px,1.8vw,20px);max-width:34ch}
+.tag{justify-self:start;padding:4px 14px;border-radius:999px;background:rgba(31,26,23,.1);font:800 13px Nunito,sans-serif}
+.chat{display:flex;align-items:flex-end;gap:12px}
+.say{position:relative;max-width:30ch;padding:12px 16px;border-radius:18px;background:#fff;font-weight:700;box-shadow:0 6px 0 rgba(31,26,23,.12);margin-bottom:34px;animation:pop .5s .35s both cubic-bezier(.3,1.6,.5,1)}
+.say b{display:block;font:800 13px Nunito;color:var(--red)}
+.say::before{content:"";position:absolute;left:-11px;bottom:16px;border:12px solid transparent;border-right-color:#fff;border-left:0}
+.pg.on .say{animation-play-state:running}
+@keyframes pop{from{opacity:0;transform:scale(.6) translateY(10px)}}
+.go{justify-self:start;min-height:52px;padding:0 26px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:800 18px "Baloo 2",sans-serif;box-shadow:0 6px 0 rgba(0,0,0,.25);transition:transform .15s}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.go.alt{background:#fff;color:var(--ink)}
+.go.wig{animation:wig 2.4s 1s infinite}
+@keyframes wig{0%,84%,100%{transform:none}88%{transform:rotate(-4deg) scale(1.05)}92%{transform:rotate(4deg) scale(1.05)}96%{transform:rotate(-2deg)}}
+.big{font:800 clamp(28px,4vw,42px) "Baloo 2",sans-serif;text-align:center}
+.fr{display:inline-grid;justify-items:center;line-height:1;vertical-align:middle;font:800 1em "Baloo 2",sans-serif;margin:0 .1em}
+.fr b{padding:0 .15em .08em}.fr i{font-style:normal;border-top:.09em solid currentColor;padding:.08em .15em 0}
+.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pill{min-height:46px;min-width:52px;padding:0 16px;border:2px solid var(--ink);border-radius:999px;background:transparent;font:800 18px "Baloo 2",sans-serif;transition:transform .15s}
+.pill:hover{transform:translateY(-2px)}
+.pill[aria-pressed=true]{background:var(--ink);color:#fff}
+.msg{min-height:1.6em;font-weight:800;font-size:19px}
+@media(max-width:760px){.pg{grid-template-columns:minmax(0,1fr);align-content:start}.pz{width:min(100%,270px)!important}.txt p{max-width:none}.kid{width:72px!important}}
+/* pizza */
+.pz{width:min(100%,380px);height:auto;overflow:visible;filter:drop-shadow(0 14px 18px rgba(0,0,0,.25))}
+.pz .sl{transition:transform .7s cubic-bezier(.3,1.5,.5,1),opacity .35s,filter .35s}
+.pz.cut .sl{transform:translate(var(--dx),var(--dy))}
+.pz .sl.off{opacity:.16;filter:grayscale(1)}
+.pz .sl.eat{animation:eat .75s cubic-bezier(.4,0,.7,1) forwards}
+@keyframes eat{0%{transform:translate(var(--dx),var(--dy))}35%{transform:translate(calc(var(--dx)*3),calc(var(--dy)*3 - 18px)) rotate(10deg) scale(1.08)}100%{transform:translate(calc(var(--dx)*9),calc(var(--dy)*9 - 40px)) rotate(30deg) scale(.35);opacity:0}}
+.pz .chz{stroke:#ffcf4a;stroke-width:3.5;stroke-linecap:round;opacity:0}
+.pz .sl.eat .chz{animation:chz .5s ease-out}
+@keyframes chz{0%{opacity:1;stroke-dasharray:4 60}60%{opacity:1;stroke-dasharray:60 0}100%{opacity:0}}
+.pz.tap .sl{cursor:pointer}.pz.tap .sl:hover{filter:brightness(1.08)}
+.pz.tap .sl:focus-visible{outline:none}.pz.tap .sl:focus-visible path:first-child{stroke:#1f1a17;stroke-width:4}
+.pz .knife{stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-dasharray:240;stroke-dashoffset:240;animation:knife .35s ease-out forwards}
+@keyframes knife{to{stroke-dashoffset:0}}
+.pz .steam path{fill:none;stroke:rgba(255,255,255,.85);stroke-width:5;stroke-linecap:round;animation:steam 2.6s ease-in infinite;opacity:0}
+.pz .steam path:nth-child(2){animation-delay:.9s}.pz .steam path:nth-child(3){animation-delay:1.7s}
+@keyframes steam{0%{transform:translateY(0);opacity:0}25%{opacity:.9}100%{transform:translateY(-55px);opacity:0}}
+.spin .pzbody{animation:spin 40s linear infinite;transform-origin:0 0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bob{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+/* children */
+.kid{width:96px;flex:none;overflow:visible}
+.kid .all{animation:bob 2.8s ease-in-out infinite;transform-box:fill-box}
+.kid .eyes{animation:blink 4.2s infinite;transform-origin:60px 58px}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.kid .arm{transform-origin:34px 98px;animation:wave 2.8s ease-in-out infinite}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}70%,90%{transform:rotate(-38deg)}80%{transform:rotate(-12deg)}}
+.kid .m2,.kid .m3{display:none}
+.kid.yay .m1,.kid.hmm .m1{display:none}.kid.yay .m2,.kid.hmm .m3{display:inline}
+.kid.yay .all{animation:jump .55s 3 ease-out}
+@keyframes jump{40%{transform:translateY(-22px)}}
+.kid.hmm .head{transform:rotate(-9deg);transform-origin:60px 80px;transition:transform .3s}
+.kname{display:block;text-align:center;font:800 13px Nunito;margin-top:-4px}
+</style>
+<main class="book" aria-label="Pizza Fractions picture book">
+<canvas id="fx" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:20" aria-hidden="true"></canvas>
+<div class="pages" id="pages">
+
+  <section class="pg" style="--c:var(--yel)" aria-label="Cover">
+    <div class="pic"><div id="p1" class="bob"></div></div>
+    <div class="txt">
+      <span class="tag">CSDAV School Book · Class 3 · Maths</span>
+      <h2 style="font-size:clamp(52px,8vw,96px);color:var(--red)">Pizza<br>Fractions</h2>
+      <div class="chat"><span data-kid="meera"></span><div class="say"><b>Meera</b>Hi! I'm Meera. Help me share my pizza fairly?</div></div>
+      <button class="go wig" data-next>Open the book</button>
+    </div>
+  </section>
+
+  <section class="pg" style="--c:#ffe2d6" aria-label="One whole pizza">
+    <div class="pic"><div id="p2" class="bob"></div><div class="big">1 whole pizza</div></div>
+    <div class="txt">
+      <span class="tag">Page 2</span>
+      <h2>This is one <span style="color:var(--red)">whole</span> pizza</h2>
+      <div class="chat"><span data-kid="meera"></span><div class="say"><b>Meera</b>Amma made a big pizza! It is not cut yet. All of it together is called one whole.</div></div>
+      <p>When something is not cut, we have the <b>whole</b> thing. We write it as <b>1</b>.</p>
+    </div>
+  </section>
+
+  <section class="pg" style="--c:#c9f0e0" aria-label="Halves">
+    <div class="pic"><div id="p3"></div><div class="big" id="h3">Tap the button to cut</div></div>
+    <div class="txt">
+      <span class="tag">Page 3</span>
+      <h2>Two friends? Cut it in <span style="color:var(--grn)">half!</span></h2>
+      <div class="chat"><span data-kid="meera"></span><div class="say"><b>Meera</b>My brother Arjun wants some too. Let's cut it into 2 parts that are the same size.</div></div>
+      <button class="go wig" id="cut3">Cut in half</button>
+      <p id="t3" hidden>2 equal parts are called <b>halves</b>. Each part is <b>one half</b>, written <span class="fr"><b>1</b><i>2</i></span>. The top number is the parts you get. The bottom number is how many parts in all.</p>
+    </div>
+  </section>
+
+  <style>.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}.two button{border:3px solid transparent;border-radius:20px;background:rgba(255,255,255,.5);padding:10px 6px 6px;display:grid;justify-items:center;gap:4px;font:800 18px "Baloo 2";transition:transform .2s}.two button:hover{transform:translateY(-4px)}.two button.right{border-color:var(--grn);background:#fff}.two button.wrong{border-color:var(--red);animation:shake .4s}.two .pz{width:100%!important}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}</style>
+  <section class="pg" style="--c:#fff1b8" aria-label="Fair or not fair">
+    <div class="pic"><div class="two"><button id="fA" aria-label="Pizza A">Pizza A</button><button id="fB" aria-label="Pizza B">Pizza B</button></div></div>
+    <div class="txt">
+      <span class="tag">Page 4</span>
+      <h2>Fair or not fair?</h2>
+      <div class="chat"><span data-kid="arjun" id="k4"></span><div class="say"><b>Arjun</b>Both pizzas have 2 parts. But is my part as big as yours?</div></div>
+      <p>Tap the pizza that is cut into <b>2 equal halves</b>.</p>
+      <div class="msg" id="m4" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="pg" style="--c:#d8e8ff" aria-label="Quarters">
+    <div class="pic"><div id="p5"></div><div class="big" id="h5">4 friends are coming</div></div>
+    <div class="txt">
+      <span class="tag">Page 5</span>
+      <h2>Four friends? Cut it into <span style="color:var(--teal)">quarters</span></h2>
+      <div class="chat"><span data-kid="riya" id="k5"></span><div class="say"><b>Riya</b>Kabir and I came too! Now we are 4. We need 4 equal parts.</div></div>
+      <button class="go wig" id="cut5">Cut into 4</button>
+      <p id="t5" hidden>Each part is <b>one quarter</b>, written <span class="fr"><b>1</b><i>4</i></span>. Now tap the slices to eat them, one by one!</p>
+    </div>
+  </section>
+
+  <section class="pg" style="--c:#ffd6e7" aria-label="Make your own fraction">
+    <div class="pic"><div id="p6"></div></div>
+    <div class="txt">
+      <span class="tag">Page 6 · Your turn</span>
+      <h2>Make your own fraction</h2>
+      <div class="chat"><span data-kid="kabir" id="k6"></span><div class="say"><b>Kabir</b>Choose how many equal parts. Then tap slices to put them on your plate!</div></div>
+      <div class="row" id="parts" role="group" aria-label="Number of parts"></div>
+      <div class="row" style="gap:18px"><span style="font-size:clamp(60px,8vw,88px);color:var(--red)" id="f6"></span><span id="w6" style="font-weight:800;font-size:19px;max-width:16ch"></span></div>
+    </div>
+  </section>
+
+  <style>.cmp{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%}.cmp>div{display:grid;justify-items:center;gap:6px;font-size:24px;transition:transform .9s cubic-bezier(.4,1.3,.5,1),opacity .9s}.cmp .pz{width:100%!important}.cmp.join>div:last-child{transform:translateX(calc(-100% - 16px));opacity:.85}</style>
+  <section class="pg" style="--c:#e3d9ff" aria-label="Two quarters make a half">
+    <div class="pic"><div class="cmp" id="cmp"><div id="p7a"></div><div id="p7b"></div></div></div>
+    <div class="txt">
+      <span class="tag">Page 7 · Magic trick</span>
+      <h2>Is <span class="fr"><b>2</b><i>4</i></span> the same as <span class="fr"><b>1</b><i>2</i></span>?</h2>
+      <div class="chat"><span data-kid="arjun" id="k7"></span><div class="say"><b>Arjun</b>I got 1 half. Riya got 2 quarters. Who got more pizza?</div></div>
+      <button class="go wig" id="join">Put them on top</button>
+      <p id="t7" hidden><b>Same amount!</b> Two quarters cover exactly one half. So <span class="fr"><b>2</b><i>4</i></span> = <span class="fr"><b>1</b><i>2</i></span>. Different names, same pizza.</p>
+    </div>
+  </section>
+
+  <style>.stars{font:800 38px "Baloo 2";letter-spacing:4px;color:rgba(31,26,23,.2)}.stars .on{color:#e8a200;display:inline-block;animation:pop .5s cubic-bezier(.3,1.8,.5,1)}</style>
+  <section class="pg" style="--c:#c9f0e0" aria-label="Can you do it">
+    <div class="pic"><div id="p8"></div><div class="stars" id="stars" aria-label="Stars"></div></div>
+    <div class="txt">
+      <span class="tag" id="q8n">Can you do it?</span>
+      <h2 id="q8">How much pizza is left on the plate?</h2>
+      <div class="chat"><span data-kid="meera" id="k8"></span><div class="say" id="s8"><b>Meera</b>Count the slices left. Then count all the slices.</div></div>
+      <div class="row" id="o8" role="group" aria-label="Answers"></div>
+      <button class="go alt" id="n8" hidden>Next question</button>
+    </div>
+  </section>
+
+  <style>.steps{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:s}.steps li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;font-weight:700}.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;font:800 20px "Baloo 2"}.note{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.65);font-size:16px}</style>
+  <section class="pg" style="--c:var(--yel)" aria-label="Try at home">
+    <div class="pic"><div id="p9" class="bob"></div><div class="chat"><span data-kid="meera"></span><span data-kid="arjun"></span><span data-kid="riya"></span><span data-kid="kabir"></span></div></div>
+    <div class="txt">
+      <span class="tag">Try at home · 10 minutes</span>
+      <h2>Roti fractions!</h2>
+      <ol class="steps">
+        <li>Take one roti or dosa. That is 1 whole.</li>
+        <li>Fold it in half and tear it. Show <span class="fr"><b>1</b><i>2</i></span>.</li>
+        <li>Fold a half again. Now you have quarters. Show <span class="fr"><b>1</b><i>4</i></span>.</li>
+        <li>Share it with your family. Who got <span class="fr"><b>2</b><i>4</i></span>?</li>
+      </ol>
+      <p class="note"><b>For parents:</b> ask "how many parts?" and "are they equal?" every time you cut fruit, chapati or cake. Saying the fraction out loud builds the idea faster than any worksheet.</p>
+      <button class="go" data-first>Read again</button>
+    </div>
+  </section>
+
+</div>
+
+<style>
+.nav{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:var(--ink);color:#fff}
+.nav .rd{display:flex;gap:8px}
+.nav button.ic{width:48px;height:48px;border-radius:50%;border:2px solid rgba(255,255,255,.4);background:transparent;display:grid;place-items:center;flex:none}
+.nav button.ic[aria-pressed=true]{background:var(--yel);color:var(--ink);border-color:var(--yel)}
+.nav button:disabled{opacity:.25;cursor:default}
+.mid{display:grid;gap:4px;justify-items:center}
+.dots{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.dots button{width:12px;height:12px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.3);transition:width .3s}
+.dots button[aria-current=true]{background:var(--yel);width:30px;border-radius:6px}
+.lib{font:600 12px Nunito;opacity:.6}
+@media(max-width:520px){.nav{padding:8px 10px;gap:6px}.nav button.ic{width:44px;height:44px}.dots{gap:5px}.lib{display:none}}
+</style>
+<nav class="nav" aria-label="Book controls">
+  <div class="rd">
+    <button class="ic" id="prev" aria-label="Previous page"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="ic" id="read" aria-pressed="false" aria-label="Read to me" title="Read to me"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  <div class="mid"><div class="dots" id="dots"></div><div class="lib">CSDAV Virtual Library</div></div>
+  <div class="rd">
+    <button class="ic" id="snd" aria-pressed="true" aria-label="Sounds on" title="Sounds"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="16.5" cy="16" r="2.5" fill="currentColor"/></svg></button>
+    <button class="ic" id="next" aria-label="Next page"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+</nav>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rng=seed=>()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const pt=(a,r)=>{const t=(a-90)*Math.PI/180;return[+(Math.cos(t)*r).toFixed(2),+(Math.sin(t)*r).toFixed(2)]};
+const wait=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
+
+/* ---------- sounds, made on the fly ---------- */
+let AC=null,soundOn=true,armed=false;
+const arm=()=>{armed=true;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}};
+addEventListener('pointerdown',arm);addEventListener('keydown',arm);
+function tone(f1,f2,dur,type='sine',vol=.18,delay=0){if(!soundOn||!armed||!AC)return;try{const t=AC.currentTime+delay,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+dur)}catch(e){}}
+function noise(dur,vol=.2,freq=1800,delay=0){if(!soundOn||!armed||!AC)return;try{const t=AC.currentTime+delay,b=AC.createBuffer(1,AC.sampleRate*dur,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();f.type='bandpass';f.frequency.value=freq;g.gain.value=vol;s.buffer=b;s.connect(f).connect(g).connect(AC.destination);s.start(t)}catch(e){}}
+const SFX={chop:(d=0)=>noise(.12,.5,2600,d),flip:()=>noise(.35,.25,900),yum:()=>{tone(300,620,.18,'triangle',.2);tone(500,900,.15,'sine',.12,.12)},ding:()=>{tone(880,880,.18,'sine',.2);tone(1320,1320,.3,'sine',.18,.12)},oops:()=>tone(220,150,.3,'square',.07),tick:()=>tone(1200,900,.06,'sine',.12),tada:()=>[523,659,784,1047].forEach((f,i)=>tone(f,f,.25,'triangle',.16,i*.1))};
+
+/* ---------- confetti ---------- */
+const cv=$('#fx'),cx=cv.getContext('2d');let bits=[],raf=0;
+function confetti(n=120){if(RM)return;const r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio);cv.width=r.width*dpr;cv.height=r.height*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  const C=['#e8432f','#ffc93c','#2e9e5b','#17a2b8','#ff7eb3','#7b5cff'];
+  for(let i=0;i<n;i++)bits.push({x:r.width*(.3+Math.random()*.4),y:r.height*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*14-5,s:5+Math.random()*7,a:Math.random()*6,va:(Math.random()-.5)*.4,c:C[i%C.length],life:0});
+  if(!raf)raf=requestAnimationFrame(step)}
+function step(){const r=cv.getBoundingClientRect();cx.clearRect(0,0,r.width,r.height);bits=bits.filter(b=>b.life<140&&b.y<r.height+20);
+  bits.forEach(b=>{b.life++;b.vy+=.38;b.vx*=.99;b.x+=b.vx;b.y+=b.vy;b.a+=b.va;cx.save();cx.translate(b.x,b.y);cx.rotate(b.a);cx.fillStyle=b.c;cx.fillRect(-b.s/2,-b.s/4,b.s,b.s/2);cx.restore()});
+  raf=bits.length?requestAnimationFrame(step):0}
+
+/* ---------- drawn children ---------- */
+const KIDS={meera:{shirt:'#e8432f',hair:'braids',skin:'#b9774c'},arjun:{shirt:'#17a2b8',hair:'short',skin:'#a86a40'},riya:{shirt:'#ff7eb3',hair:'pony',skin:'#c48659'},kabir:{shirt:'#2e9e5b',hair:'curly',skin:'#9c6038'}};
+function kid(name){const k=KIDS[name],H='#2a1a14';let hair='';
+  if(k.hair==='braids')hair=`<path d="M30 60q0-34 30-34t30 34q-8-18-30-18t-30 18z" fill="${H}"/><path d="M30 58q-8 22-2 40" stroke="${H}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M90 58q8 22 2 40" stroke="${H}" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="28" cy="100" r="5" fill="#ffc93c"/><circle cx="92" cy="100" r="5" fill="#ffc93c"/>`;
+  else if(k.hair==='short')hair=`<path d="M30 58q0-32 30-32t30 32q-6-14-14-12-6-8-16-6-10-2-16 6-8-2-14 12z" fill="${H}"/>`;
+  else if(k.hair==='pony')hair=`<path d="M30 60q0-34 30-34t30 34q-10-20-30-16t-30 16z" fill="${H}"/><path d="M86 40q22 4 16 34" stroke="${H}" stroke-width="11" fill="none" stroke-linecap="round"/><circle cx="88" cy="40" r="5" fill="#7b5cff"/>`;
+  else hair=[[38,40],[50,32],[62,30],[74,33],[84,42],[32,52],[88,54]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="10" fill="${H}"/>`).join('');
+  return`<svg class="kid" viewBox="0 0 120 170" aria-hidden="true"><g class="all">
+    <ellipse cx="60" cy="166" rx="34" ry="4" fill="rgba(0,0,0,.15)"/>
+    <path d="M44 150v12M76 150v12" stroke="#1f1a17" stroke-width="9" stroke-linecap="round"/>
+    <path d="M36 150q0-56 24-56t24 56z" fill="${k.shirt}"/>
+    <path d="M84 104q12 14 10 34" stroke="${k.skin}" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <g class="arm"><path d="M36 104q-12 14-10 34" stroke="${k.skin}" stroke-width="9" fill="none" stroke-linecap="round"/></g>
+    <g class="head"><circle cx="60" cy="62" r="30" fill="${k.skin}"/>${hair}
+      <g class="eyes"><ellipse cx="49" cy="60" rx="4.5" ry="5.5" fill="#1f1a17"/><ellipse cx="71" cy="60" rx="4.5" ry="5.5" fill="#1f1a17"/><circle cx="50.5" cy="58" r="1.6" fill="#fff"/><circle cx="72.5" cy="58" r="1.6" fill="#fff"/></g>
+      <circle cx="42" cy="72" r="5" fill="#ff7e6b" opacity=".45"/><circle cx="78" cy="72" r="5" fill="#ff7e6b" opacity=".45"/>
+      <path class="m1" d="M51 74q9 7 18 0" stroke="#1f1a17" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path class="m2" d="M49 72q11 16 22 0z" fill="#1f1a17"/><ellipse class="m3" cx="60" cy="76" rx="4" ry="5" fill="#1f1a17"/>
+    </g></g></svg><span class="kname">${name[0].toUpperCase()+name.slice(1)}</span>`}
+$$('[data-kid]').forEach(el=>{el.style.display='inline-block';el.innerHTML=kid(el.dataset.kid)});
+function mood(el,m){if(!el)return;const s=el.querySelector('.kid');s.classList.remove('yay','hmm');void s.offsetWidth;s.classList.add(m);clearTimeout(s._t);s._t=setTimeout(()=>s.classList.remove(m),2200)}
+
+/* ---------- pizza ---------- */
+const sector=(a0,a1,r,fill,stroke)=>{if(a1-a0>=359.9)return`<circle r="${r}" fill="${fill}"/>`;
+  const [x0,y0]=pt(a0,r),[x1,y1]=pt(a1,r);return`<path d="M0 0L${x0} ${y0}A${r} ${r} 0 ${a1-a0>180?1:0} 1 ${x1} ${y1}Z" fill="${fill}"${stroke?` stroke="${stroke}" stroke-width="1.6" stroke-linejoin="round"`:''}/>`};
+const eq=n=>Array.from({length:n+1},(_,i)=>i*360/n);
+function pizza(bounds,{off=[],tap=false,seed=3,label='',steam=false,knife=null}={}){
+  let s=`<svg class="pz${tap?' tap':''}" viewBox="-120 -120 240 240" role="img" aria-label="${label||'Pizza'}"><circle r="114" fill="#fff" opacity=".55"/><circle r="114" fill="none" stroke="rgba(31,26,23,.12)" stroke-width="3"/><g class="pzbody">`;
+  for(let i=0;i<bounds.length-1;i++){
+    const a0=bounds[i],a1=bounds[i+1],m=(a0+a1)/2,span=a1-a0,cut=bounds.length>2,[dx,dy]=pt(m,cut?9:0),r=rng(seed*97+i*13+bounds.length),[cx2,cy2]=pt(m,26);
+    s+=`<g class="sl${off.includes(i)?' off':''}" data-i="${i}" style="--dx:${dx}px;--dy:${dy}px"${tap?` tabindex="0" role="button" aria-label="Slice ${i+1}"`:''}>`;
+    s+=sector(a0,a1,100,'#e2a04e',cut?'rgba(120,60,20,.45)':'')+sector(a0,a1,90,'#e8432f')+sector(a0,a1,86,'#ffcf4a');
+    const k=span>=359?9:Math.max(1,Math.round(span/360*10)),mg=Math.min(14,span*.22);
+    for(let j=0;j<k;j++){const a=a0+mg+r()*(span-2*mg),rr=span>=359&&j===0?0:28+r()*46,[x,y]=pt(a,rr);
+      if(j%3===2)s+=`<ellipse cx="${x}" cy="${y}" rx="8" ry="3.6" fill="#2e9e5b" transform="rotate(${(r()*180)|0} ${x} ${y})"/>`;
+      else s+=`<circle cx="${x}" cy="${y}" r="9.5" fill="#cf3226" stroke="#a5221a" stroke-width="1.5"/><circle cx="${x-3}" cy="${y-3}" r="2" fill="#ef6a55"/>`}
+    if(cut)s+=`<path class="chz" d="M${-dx*1.5} ${-dy*1.5}Q${cx2*.4} ${cy2*.4+6} ${cx2} ${cy2}"/>`;
+    s+=`</g>`}
+  s+=`</g>`;
+  if(knife)s+=knife.map((a,i)=>{const [x0,y0]=pt(a,108),[x1,y1]=pt(a+180,108);return`<line class="knife" x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" style="animation-delay:${i*.38}s"/>`}).join('');
+  if(steam)s+=`<g class="steam"><path d="M-30 -40q-10 -14 0 -28t0 -28"/><path d="M0 -44q-10 -14 0 -28t0 -28"/><path d="M30 -40q-10 -14 0 -28t0 -28"/></g>`;
+  return s+`</svg>`;
+}
+const F=(a,b)=>`<span class="fr"><b>${a}</b><i>${b}</i></span>`;
+const put=(id,html)=>{$(id).innerHTML=html;return $(id).querySelector('svg')};
+const cutLater=svg=>requestAnimationFrame(()=>requestAnimationFrame(()=>svg.classList.add('cut')));
+const onSlice=(svg,fn)=>{const h=e=>{const g=e.target.closest('.sl');if(g&&svg.contains(g))fn(g,+g.dataset.i)};svg.addEventListener('click',h);svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();h(e)}})};
+function eat(g,then){SFX.yum();g.classList.add('eat');setTimeout(()=>{g.classList.remove('eat');g.classList.add('off');then&&then()},RM?0:760)}
+async function cutAnim(id,n,opts){const cuts=n===2?[0]:n===4?[0,90]:[];put(id,pizza(eq(1),{...opts,knife:cuts}));cuts.forEach((_,i)=>SFX.chop(i*.38));await wait(cuts.length*380+260);const s=put(id,pizza(eq(n),opts));cutLater(s);return s}
+const bump=el=>{el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')};
+
+/* ---------- the pages ---------- */
+put('#p1',pizza(eq(8),{seed:1,label:'A pizza cut into 8 slices'})).classList.add('cut','spin');
+put('#p2',pizza(eq(1),{seed:2,steam:true,label:'One whole steaming pizza'}));
+put('#p3',pizza(eq(1),{seed:4,steam:true,label:'One whole pizza'}));
+$('#cut3').onclick=async()=>{$('#cut3').hidden=true;await cutAnim('#p3',2,{seed:4,label:'Pizza cut into two halves'});$('#h3').innerHTML=`${F(1,2)} and ${F(1,2)}`;bump($('#h3'));$('#t3').hidden=false;mood($('#p3').closest('.pg').querySelector('[data-kid]'),'yay');confetti(60);SFX.tada()};
+$('#fA').insertAdjacentHTML('afterbegin',pizza([0,125,360],{seed:5,label:'Pizza A'}));$('#fB').insertAdjacentHTML('afterbegin',pizza(eq(2),{seed:6,label:'Pizza B'}));
+$('#fA').querySelector('svg').classList.add('cut');$('#fB').querySelector('svg').classList.add('cut');
+[['#fA',0],['#fB',1]].forEach(([id,ok])=>$(id).onclick=()=>{$('#fA').className=$('#fB').className='';void $(id).offsetWidth;$(id).className=ok?'right':'wrong';
+  $('#m4').textContent=ok?'Yes! Both parts are the same size, so they are true halves.':'Not fair! One part is much bigger. Halves must be equal.';
+  mood($('#k4'),ok?'yay':'hmm');if(ok){SFX.ding();confetti(70)}else SFX.oops()});
+let eaten=[];
+put('#p5',pizza(eq(1),{seed:7,steam:true,label:'One whole pizza'}));
+$('#cut5').onclick=async()=>{$('#cut5').hidden=true;eaten=[];const s=await cutAnim('#p5',4,{seed:7,tap:true,label:'Pizza cut into 4 quarters'});$('#t5').hidden=false;$('#h5').innerHTML=`4 parts. Each is ${F(1,4)}`;bump($('#h5'));mood($('#k5'),'yay');
+  onSlice(s,(g,i)=>{if(eaten.includes(i))return;eaten.push(i);const n=eaten.length;eat(g);
+    $('#h5').innerHTML=n<4?`You ate ${F(n,4)}. Left: ${F(4-n,4)}`:`You ate ${F(4,4)}: the whole pizza!`;bump($('#h5'));if(n===4){confetti();SFX.tada();mood($('#k5'),'yay')}})};
+
+let N=4,on=[];
+function draw6(){const s=put('#p6',pizza(eq(N),{seed:8,tap:true,off:[...Array(N).keys()].filter(i=>!on.includes(i)),label:`Pizza in ${N} parts`}));cutLater(s);
+  onSlice(s,(g,i)=>{on=on.includes(i)?on.filter(x=>x!==i):[...on,i];g.classList.toggle('off',!on.includes(i));SFX.tick();words();if(on.length===N){confetti(80);SFX.tada();mood($('#k6'),'yay')}});words()}
+function words(){const k=on.length;$('#f6').innerHTML=F(k,N);bump($('#f6'));$('#w6').textContent=k===0?'Tap a slice to start':k===N?`All ${N} parts: one whole pizza!`:`${k} out of ${N} equal parts`}
+$('#parts').innerHTML=[2,3,4,6,8].map(n=>`<button class="pill" aria-pressed="${n===N}" data-n="${n}">${n}</button>`).join('');
+$('#parts').onclick=e=>{const b=e.target.closest('button');if(!b)return;N=+b.dataset.n;on=[];$('#parts').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));SFX.chop();draw6()};
+draw6();
+
+put('#p7a',pizza(eq(2),{seed:9,off:[1],label:'One half'})).classList.add('cut');$('#p7a').insertAdjacentHTML('beforeend',`<span>Arjun ${F(1,2)}</span>`);
+put('#p7b',pizza(eq(4),{seed:10,off:[2,3],label:'Two quarters'})).classList.add('cut');$('#p7b').insertAdjacentHTML('beforeend',`<span>Riya ${F(2,4)}</span>`);
+$('#join').onclick=()=>{const c=$('#cmp').classList.toggle('join');$('#join').textContent=c?'Move apart':'Put them on top';$('#join').classList.remove('wig');
+  if(c){$('#t7').hidden=false;setTimeout(()=>{SFX.ding();confetti(70);mood($('#k7'),'yay')},RM?0:850)}else SFX.flip()};
+
+const Q=[{n:4,k:1,o:[[1,4],[1,2],[4,1]]},{n:2,k:1,o:[[1,3],[1,2],[2,1]]},{n:8,k:3,o:[[5,8],[3,8],[8,3]]}];
+let qi=0,score=0,done=false;
+function quiz(){const q=Q[qi];done=false;const s=put('#p8',pizza(eq(q.n),{seed:20+qi,label:`${q.k} of ${q.n} slices left`}));cutLater(s);
+  setTimeout(()=>s.querySelectorAll('.sl').forEach((g,i)=>{if(i>=q.k)setTimeout(()=>eat(g),(i-q.k)*220)}),RM?0:700);
+  $('#q8n').textContent=`Question ${qi+1} of ${Q.length}`;$('#s8').innerHTML='<b>Meera</b>Watch the slices get eaten. How much pizza is left?';$('#n8').hidden=true;
+  $('#o8').innerHTML=q.o.map(([a,b])=>`<button class="pill" style="font-size:28px;min-height:76px;min-width:76px;border-radius:20px" data-a="${a}" data-b="${b}">${F(a,b)}</button>`).join('');stars()}
+function stars(){$('#stars').innerHTML=Q.map((_,i)=>`<span class="${i<score?'on':''}">★</span>`).join('')}
+$('#o8').onclick=e=>{const b=e.target.closest('button');if(!b||done)return;const q=Q[qi],ok=+b.dataset.a===q.k&&+b.dataset.b===q.n;
+  if(ok){done=true;score++;stars();b.style.background='var(--grn)';b.style.color='#fff';$('#s8').innerHTML=`<b>Meera</b>Correct! ${q.k} slice${q.k>1?'s':''} out of ${q.n}.`;mood($('#k8'),'yay');SFX.ding();confetti(score===Q.length?160:70);
+    $('#n8').hidden=false;$('#n8').textContent=qi<Q.length-1?'Next question':'Play again'}
+  else{b.style.borderColor='var(--red)';b.style.opacity='.5';$('#s8').innerHTML='<b>Meera</b>Hmm, not quite. Count the slices left, then count all the slices.';mood($('#k8'),'hmm');SFX.oops()}};
+$('#n8').onclick=()=>{qi++;if(qi>=Q.length){qi=0;score=0}quiz()};
+quiz();
+put('#p9',pizza(eq(4),{seed:30,off:[3],steam:true,label:'A pizza with one quarter eaten'})).classList.add('cut');
+
+/* ---------- read aloud ---------- */
+const SY=window.speechSynthesis;let reading=false;
+const frWord=(a,b)=>({'1/2':'one half','1/4':'one quarter','2/4':'two quarters','3/4':'three quarters','4/4':'four quarters','2/2':'two halves'})[a+'/'+b]||`${a} out of ${b}`;
+function pageText(p){const c=p.cloneNode(true);c.querySelectorAll('.fr').forEach(f=>f.replaceWith(frWord(f.children[0].textContent,f.children[1].textContent)));
+  c.querySelectorAll('[hidden],.kname,button,svg,.tag').forEach(n=>n.remove());c.querySelectorAll('.say b').forEach(b=>b.textContent=b.textContent+' says: ');
+  return[...c.querySelectorAll('h2,.big,.say,p,.steps li,.msg,#w6')].map(n=>n.textContent.trim()).filter(Boolean).join('. ').replace(/\.\s*\./g,'.')}
+// a clear American woman's voice: known female voices first, then any US voice that isn't a known male one
+const FEMALE=['google us english','sfg','tpc','tpf','iob','iog','jenny','aria','ava','samantha','allison','susan','zira','michelle','emma','joanna','salli','kendra','kimberly','google us english','victoria','karen'];
+const MALE=/\b(alex|fred|daniel|david|guy|mark|tom|aaron|eric|christopher|roger|steffan|ryan|brian|matthew|justin|joey|male|iol|iom|tpd)\b/i;
+let VOICE=null;
+function pickVoice(){const v=SY.getVoices(),us=v.filter(x=>/en[-_]US/i.test(x.lang)),nm=x=>x.name.toLowerCase();
+  VOICE=FEMALE.map(f=>us.find(x=>nm(x).includes(f)&&/natural|online|enhanced|premium/i.test(x.name))||us.find(x=>nm(x).includes(f))).find(Boolean)
+    ||us.find(x=>/female/i.test(x.name))||us.find(x=>!MALE.test(x.name))||us[0]||v.find(x=>/en[-_]IN/i.test(x.lang)&&!MALE.test(x.name))||v.find(x=>/^en/i.test(x.lang))||null}
+if(SY){pickVoice();SY.addEventListener?.('voiceschanged',pickVoice)}
+function speak(){if(!SY||!reading)return;SY.cancel();if(!VOICE)pickVoice();const u=new SpeechSynthesisUtterance(pageText(pgs[cur]));if(VOICE){u.voice=VOICE;u.lang=VOICE.lang}else u.lang='en-US';u.rate=.88;u.pitch=1.05;SY.speak(u)}
+if(!SY)$('#read').hidden=true;
+$('#read').onclick=()=>{reading=!reading;$('#read').setAttribute('aria-pressed',reading);$('#read').setAttribute('aria-label',reading?'Stop reading':'Read to me');reading?speak():SY.cancel()};
+$('#snd').onclick=()=>{soundOn=!soundOn;$('#snd').setAttribute('aria-pressed',soundOn);$('#snd').setAttribute('aria-label',soundOn?'Sounds on':'Sounds off');if(soundOn)SFX.tick()};
+
+/* ---------- turning pages like paper ---------- */
+const pgs=$$('.pg'),dots=$('#dots');let cur=0,busy=false;
+pgs[0].classList.add('on');
+dots.innerHTML=pgs.map(p=>`<button aria-label="Go to ${p.getAttribute('aria-label')}"></button>`).join('');
+function sync(){[...dots.children].forEach((d,k)=>d.setAttribute('aria-current',k===cur));$('#prev').disabled=cur===0;$('#next').disabled=cur===pgs.length-1}
+function replay(p){p.querySelectorAll('.say').forEach(s=>{s.style.animation='none';void s.offsetWidth;s.style.animation=''});p.querySelectorAll('[data-kid]').forEach(k=>setTimeout(()=>mood(k,'yay'),RM?0:700))}
+function go(i){i=Math.max(0,Math.min(pgs.length-1,i));if(i===cur||busy)return;const a=pgs[cur],b=pgs[i];SFX.flip();if(SY)SY.cancel();
+  const fin=()=>{a.classList.remove('on','out');b.classList.remove('under','in');b.classList.add('on');busy=false;b.scrollTop=0;replay(b);if(b.querySelector('#p8')&&!done)quiz();speak()};
+  cur=i;sync();if(RM){fin();return}busy=true;
+  if(pgs.indexOf(b)>pgs.indexOf(a)){b.classList.add('under');a.classList.add('out');const h=e=>{if(e.target!==a)return;a.removeEventListener("animationend",h);fin()};a.addEventListener("animationend",h)}
+  else{b.classList.add('in');const h=e=>{if(e.target!==b)return;b.removeEventListener("animationend",h);fin()};b.addEventListener("animationend",h)}}
+dots.onclick=e=>{const b=e.target.closest('button');if(b)go([...dots.children].indexOf(b))};
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+$$('[data-next]').forEach(b=>b.onclick=()=>go(cur+1));$$('[data-first]').forEach(b=>b.onclick=()=>go(0));
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);else if(e.key==='ArrowLeft')go(cur-1)});
+let sx=null,sy=0;const pages=$('#pages');
+pages.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+pages.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(cur+(dx<0?1:-1))},{passive:true});
+sync();setTimeout(()=>replay(pgs[0]),400);
+}
+</script>
+</body>
+</html>

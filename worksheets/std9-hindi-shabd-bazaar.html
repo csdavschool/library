@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>शब्द बाज़ार</title>
+<meta name="claude:search" content="An interactive Class 9 Hindi grammar worksheet on prefixes and suffixes (upsarg and pratyay), themed as a festive bazaar with marigold bunting, a kite helper called Patang and diyas that light up as a score. Students find prefixes and suffixes, build words, sort words and write new ones, all in Hindi.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Mukta:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: festive and warm. IDEA: a word bazaar where you buy prefixes and suffixes to build words. PICTURE: marigold bunting, a kite, diyas lighting up one by one.
+   COLOUR and TYPE: magenta, marigold, leaf green; Baloo 2 headings, Mukta text (both Devanagari). LAYOUT: engine card with the diya meter beside it. */
+:root{color-scheme:light;--bg:radial-gradient(ellipse at 50% -20%,#fde68a,#fff1e6 55%) fixed;--ink:#4a0d2b;--bar:#9d174d;--barink:#fff7ed;--card:#fffaf0;--soft:#ffe4f1;--acc:#db2777;--accdark:#9d174d;--acc2:#f59e0b;--acc2dark:#b45309;--btnink:#2a1500;--ok:#16a34a;--bad:#dc2626;--opline:#fbcfe8;--opbg:#fff;--mline:#9d174d;--mbg:#fff7ed;--mfill:linear-gradient(#fde047,#f97316);--fh:"Baloo 2",system-ui,sans-serif;--fb:Mukta,system-ui,sans-serif;--titlec:#db2777}
+.scene{position:fixed;left:0;right:0;top:70px;height:60px;z-index:0;pointer-events:none}
+.scene svg{width:100%;height:100%}
+.scene .f{animation:sway 3s ease-in-out infinite;transform-box:fill-box;transform-origin:top}
+@keyframes sway{50%{transform:rotate(6deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="scene" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none" id="bunt"><path d="M0 8 Q300 40 600 8 T1200 8" fill="none" stroke="#9d174d" stroke-width="2"/></svg></div>
+<script>
+{const b=document.getElementById('bunt');let s='';for(let k=0;k<24;k++){const x=k*50+25,y=8+Math.sin(k/12*Math.PI*2+Math.PI/2)*-0+ (k%12<6?(k%12)*5:(12-k%12)*5);s+=`<g class="f" style="animation-delay:${k%5*.3}s"><polygon points="${x-12},${y} ${x+12},${y} ${x},${y+26}" fill="${['#f97316','#db2777','#facc15','#16a34a'][k%4]}"/></g>`}b.insertAdjacentHTML('beforeend',s)}
+window.WS={title:'शब्द बाज़ार',cls:'Std 9',subject:'Hindi',topic:'उपसर्ग और प्रत्यय',lang:'hi-IN',
+ intro:'नमस्ते! मैं हूँ पतंग। शब्द बाज़ार में उपसर्ग और प्रत्यय से नए शब्द बनाओ। हर सही उत्तर पर एक दीया जलेगा!',
+ nudge:'ध्यान से देखो: शब्द के आगे या पीछे क्या जुड़ा है?',
+ ui:{start:'बाज़ार चलें',next:'आगे',score:'मेरा स्कोर देखें',again:'फिर से खेलें',print:'कागज़ पर छापें',check:'जाँचें',clear:'मिटाएँ',done:'हो गया',tru:'सही',fal:'गलत',question:'प्रश्न',of:'/',more:'थोड़ा और लिखो: कम से कम दो शब्द!',meter:'दीये',name:'नाम',date:'तारीख',printNote:'छापने की सुविधा स्कूल की वेबसाइट पर काम करती है।'},
+ meterIcon:'<svg class="mi" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 24h28q-2 10-14 10T6 24z" fill="#b45309"/><path d="M20 6q7 8 0 16q-7-8 0-16z" fill="#fbbf24"/><path d="M20 11q3 4 0 8q-3-4 0-8z" fill="#f97316"/></svg>',
+ confetti:['#f97316','#db2777','#facc15','#16a34a','#fb7185'],
+ helper:'<svg class="hlp" viewBox="0 0 70 90" aria-hidden="true"><path d="M35 2L64 34L35 66L6 34z" fill="#f97316" stroke="#9d174d" stroke-width="3" stroke-linejoin="round"/><path d="M35 2V66M6 34H64" stroke="#9d174d" stroke-width="2"/><ellipse class="eye" cx="28" cy="30" rx="3.5" ry="4.5" fill="#4a0d2b"/><ellipse class="eye" cx="42" cy="30" rx="3.5" ry="4.5" fill="#4a0d2b"/><path d="M29 40q6 5 12 0" stroke="#4a0d2b" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M35 66q-6 8 0 12t0 10" stroke="#9d174d" stroke-width="2" fill="none"/><path d="M30 74l5 3 5-3M30 82l5 3 5-3" stroke="#db2777" stroke-width="3" fill="none"/></svg>',
+ endPerfect:'वाह! सारे दीये जल गए। तुम शब्दों के सच्चे सौदागर हो!',endGood:'बहुत बढ़िया! एक बार और खेलो और सारे दीये जलाओ।',endTry:'कोई बात नहीं! अभ्यास से ही शब्द बनते हैं। फिर से खेलें?',
+ endTitle:(s,n)=>'जले दीये: '+s+' / '+n,
+ questions:[
+  {k:'tap',q:'"अभिमान" शब्द में उपसर्ग कौन-सा है?',opts:['अभि','मान','अ'],a:0,hint:'उपसर्ग शब्द के आरंभ में जुड़ता है: अभि + मान।',yes:'सही! अभि + मान = अभिमान।'},
+  {k:'tap',q:'"मिठास" शब्द में प्रत्यय कौन-सा है?',opts:['आस','मि','ठा'],a:0,hint:'प्रत्यय शब्द के अंत में जुड़ता है: मीठा + आस।',yes:'बिल्कुल सही! मीठा + आस = मिठास।'},
+  {k:'match',q:'उपसर्ग और मूल शब्द को नए शब्द से मिलाओ।',pairs:[['अ + सत्य','असत्य'],['प्र + गति','प्रगति'],['वि + देश','विदेश'],['सु + पुत्र','सुपुत्र']],hint:'उपसर्ग को मूल शब्द के आगे जोड़कर पढ़ो।',yes:'शाबाश! चारों शब्द बन गए।'},
+  {k:'tf',q:'उपसर्ग शब्द के अंत में जुड़ते हैं।',a:false,hint:'उपसर्ग आरंभ में और प्रत्यय अंत में जुड़ते हैं।',yes:'सही पहचाना! उपसर्ग आरंभ में जुड़ते हैं।'},
+  {k:'sort',q:'शब्दों को सही टोकरी में रखो।',bins:['उपसर्ग वाले शब्द','प्रत्यय वाले शब्द'],items:[['अनपढ़',0],['बेईमान',0],['पराजय',0],['दुकानदार',1],['सुंदरता',1],['बचपन',1]],hint:'देखो जोड़ा गया भाग आगे है या पीछे: अन-पढ़, दुकान-दार।',yes:'बढ़िया छँटाई!'},
+  {k:'tap',q:'"लिखावट" शब्द में प्रत्यय कौन-सा है?',opts:['आवट','लिख','ट'],a:0,hint:'लिख + आवट।',yes:'सही! लिख + आवट = लिखावट।'},
+  {k:'tap',q:'"दुर्" उपसर्ग से बना शब्द कौन-सा है?',opts:['दुर्बल','बलवान','सबल'],a:0,hint:'दुर् + बल।',yes:'बिल्कुल सही! दुर् + बल = दुर्बल।'},
+  {k:'write',q:'"सु" उपसर्ग से दो नए शब्द लिखो।',ph:'जैसे: सुपुत्र …',min:2,hint:'कम से कम दो शब्द लिखो।',yes:'बहुत सुंदर! तुमने नए शब्द बना लिए।',say:'सु का अर्थ है अच्छा। सोचो, क्या-क्या अच्छा हो सकता है?'}
+ ]};
+</script>
+<script src="engine.js"></script>
+</body></html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drip's Water Journey</title>
+<meta name="claude:search" content="A sample interactive Class 3 EVS worksheet about water. A water-drop helper called Drip guides children through eight playful questions: tap the word, true or false, matching states of water, labelling the water cycle, putting steps in order, a counting sum and a short answer, while a water tank fills with every right answer. Ocean and sky theme with read-aloud, sounds and a print button.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: bubbly and calm, a splashy activity book for an 8-year-old.
+   IDEA: a seaside workbook where every right answer pours water into a tank.
+   PICTURE: Drip the water drop bobbing beside each question, waves rolling at the bottom, the tank filling on the right.
+   COLOUR and TYPE: deep sea blue, sky aqua, sunny yellow, coral; Fredoka headings, Quicksand text.
+   LAYOUT: question card centre, Drip and the tank beside it; stacks on phones. */
+:root{color-scheme:light;--sea:#0b4f8a;--aqua:#7fd6f0;--sky:#d9f4ff;--sun:#ffc93c;--coral:#ff6b5a;--ink:#10304f;--ok:#22a35a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;font:17px/1.5 Quicksand,system-ui,sans-serif;color:var(--ink);background:linear-gradient(#bff0ff,#e9fbff 55%,#c6f0ff);overflow-x:hidden;display:flex;flex-direction:column}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;gap:12px;padding:12px max(3vw,14px);background:var(--sea);color:#fff}
+.top .t{flex:1;display:grid}.top b{font:700 20px Fredoka}.top small{opacity:.8;font-weight:700;font-size:13px}
+.ic{width:46px;height:46px;flex:none;border-radius:50%;border:2px solid rgba(255,255,255,.4);background:transparent;color:#fff;display:grid;place-items:center}
+.ic[aria-pressed=true]{background:var(--sun);color:var(--ink);border-color:var(--sun)}
+.stage{flex:1;position:relative;display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:18px;padding:clamp(14px,3vw,32px) max(3vw,14px) 120px;max-width:1100px;width:100%;margin:0 auto}
+.waves{position:fixed;left:0;right:0;bottom:0;height:110px;pointer-events:none;z-index:0}
+.waves svg{position:absolute;bottom:0;width:200%;height:100%;animation:roll 9s linear infinite}
+.waves svg:nth-child(2){animation-duration:14s;opacity:.6}
+@keyframes roll{to{transform:translateX(-50%)}}
+.card{position:relative;z-index:1;background:#fff;border-radius:28px;padding:clamp(20px,3vw,36px);box-shadow:0 14px 0 rgba(11,79,138,.12),0 30px 60px rgba(11,79,138,.15);display:grid;gap:18px;align-content:start;min-height:440px}
+.qn{display:flex;align-items:center;gap:10px;font:700 14px Quicksand;color:#3a7bb0}
+.qn .pill{padding:3px 12px;border-radius:999px;background:var(--sky)}
+.q{font-size:clamp(24px,3.2vw,34px)}
+.helper{display:flex;align-items:flex-end;gap:12px}
+.bubble{position:relative;padding:10px 14px;border-radius:16px;background:var(--sky);font-weight:700;max-width:40ch}
+.bubble::before{content:"";position:absolute;left:-10px;bottom:14px;border:10px solid transparent;border-right-color:var(--sky);border-left:0}
+.drip{width:70px;flex:none;animation:bob 2.6s ease-in-out infinite}
+.drip.yay{animation:hop .5s 2}.drip.hmm{animation:wob .5s 2}
+@keyframes bob{50%{transform:translateY(-6px)}}@keyframes hop{50%{transform:translateY(-18px) scale(1.05)}}@keyframes wob{25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+.drip .eye{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.opts{display:flex;flex-wrap:wrap;gap:12px}
+.op{min-height:58px;padding:8px 22px;border-radius:18px;border:3px solid #cde9f7;background:#f3fbff;font:700 20px Fredoka;transition:transform .15s,background .2s,border-color .2s}
+.op:hover{transform:translateY(-3px)}
+.op.right{background:var(--ok);border-color:var(--ok);color:#fff}.op.wrong{background:#ffe6e2;border-color:var(--coral);animation:shake .35s}
+.op.sel{border-color:var(--sea);background:#dff1ff}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.blank{display:inline-block;min-width:4.2em;border-bottom:4px dashed #7fb8dd;text-align:center;color:var(--sea)}
+.nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.go{min-height:54px;padding:0 26px;border:0;border-radius:999px;background:var(--sea);color:#fff;font:700 19px Fredoka;box-shadow:0 6px 0 #073560}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 #073560}
+.go.sun{background:var(--sun);color:var(--ink);box-shadow:0 6px 0 #d19a10}
+.go[hidden]{display:none}
+.msg{min-height:1.5em;font-weight:700;font-size:18px}
+/* tank */
+.tank{position:sticky;top:20px;z-index:1;display:grid;justify-items:center;gap:6px;align-self:start;font:700 14px Fredoka;color:var(--sea)}
+.tank .box{position:relative;width:86px;height:300px;border-radius:18px 18px 24px 24px;border:5px solid var(--sea);background:rgba(255,255,255,.6);overflow:hidden}
+.tank .fill{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#5cc7f2,#1677c4);transition:height .9s cubic-bezier(.3,1.4,.5,1)}
+.tank .fill::before{content:"";position:absolute;left:-50%;top:-10px;width:200%;height:20px;background:radial-gradient(circle at 25% 100%,transparent 9px,#5cc7f2 10px) 0 0/40px 20px repeat-x;animation:roll 3s linear infinite}
+.tank .tick{position:absolute;left:0;width:14px;height:2px;background:rgba(11,79,138,.35)}
+@media(max-width:720px){.stage{grid-template-columns:minmax(0,1fr);padding-bottom:110px}.tank{position:fixed;top:auto;bottom:14px;right:12px;z-index:3}.tank .box{width:46px;height:120px;border-width:4px}.tank span{display:none}.card{min-height:0}.drip{width:56px}}
+</style>
+<header class="top">
+  <svg width="38" height="44" viewBox="0 0 60 70" aria-hidden="true"><path d="M30 2C30 2 4 34 4 46a26 26 0 0 0 52 0C56 34 30 2 30 2z" fill="#7fd6f0"/></svg>
+  <div class="t"><b>Drip's Water Journey</b><small>CSDAV Studio Worksheet · Std 3 · EVS</small></div>
+  <button class="ic" id="read" aria-pressed="false" aria-label="Read to me" title="Read to me"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="ic" id="snd" aria-pressed="true" aria-label="Sounds on" title="Sounds"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="16.5" cy="16" r="2.5" fill="currentColor"/></svg></button>
+</header>
+<div class="waves" aria-hidden="true">
+  <svg viewBox="0 0 1200 110" preserveAspectRatio="none"><path d="M0 50 Q75 20 150 50 T300 50 T450 50 T600 50 T750 50 T900 50 T1050 50 T1200 50 V110 H0z" fill="#4fb6e6"/></svg>
+  <svg viewBox="0 0 1200 110" preserveAspectRatio="none"><path d="M0 70 Q75 45 150 70 T300 70 T450 70 T600 70 T750 70 T900 70 T1050 70 T1200 70 V110 H0z" fill="#1677c4"/></svg>
+</div>
+<main class="stage">
+  <section class="card" id="card" aria-live="polite"></section>
+  <aside class="tank" aria-label="Water tank score"><span>Fill the tank!</span><div class="box" id="box"><div class="fill" id="fill"></div></div><span id="tk">0 / 8</span></aside>
+</main>
+
+<style>
+/* matching, labelling, ordering */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:12px 40px;position:relative}
+.match svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.cycle{position:relative;width:100%;max-width:560px;aspect-ratio:16/10;border-radius:20px;overflow:hidden;background:linear-gradient(#cfefff,#f2fbff)}
+.cycle svg{position:absolute;inset:0;width:100%;height:100%}
+.slot{position:absolute;transform:translate(-50%,-50%);min-width:118px;min-height:40px;padding:4px 10px;border-radius:12px;border:3px dashed var(--sea);background:rgba(255,255,255,.9);font:700 15px Fredoka;color:var(--sea)}
+.slot.filled{border-style:solid;background:#fff}.slot.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.order{display:grid;gap:10px}
+.order .op{text-align:left;display:flex;gap:12px;align-items:center}
+.order .op i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--sky);font-size:17px}
+.order .op.done i{background:var(--sea);color:#fff}
+.pad{display:grid;grid-template-columns:repeat(5,64px);gap:8px}
+.pad button{height:58px;border-radius:14px;border:3px solid #cde9f7;background:#f3fbff;font:700 22px Fredoka}
+.ansbox{font:700 40px Fredoka;min-width:120px;padding:6px 18px;border-radius:16px;background:var(--sky);display:inline-block;text-align:center}
+textarea{width:100%;min-height:110px;padding:14px;border-radius:16px;border:3px solid #cde9f7;font:600 18px Quicksand;color:var(--ink);resize:vertical}
+.end{text-align:center;justify-items:center}
+.stars{font:700 46px Fredoka;color:#d6e9f5;letter-spacing:4px}.stars .on{color:var(--sun);display:inline-block;animation:pop .5s both}
+@keyframes pop{from{transform:scale(0) rotate(-40deg)}}
+.cover{justify-items:start}
+.cover .big{font-size:clamp(40px,6vw,64px);color:var(--sea)}
+.note{font-size:13px;color:#5a7a96}
+@media(max-width:520px){.match{gap:10px 16px}.op{font-size:17px;padding:8px 14px}.pad{grid-template-columns:repeat(5,52px)}}
+@media print{.top,.waves,.tank,.nav,.helper,.ic{display:none!important}body{background:#fff}.card{box-shadow:none}}
+</style>
+<canvas id="fx" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20" aria-hidden="true"></canvas>
+
+<script>
+{
+const $=s=>document.querySelector(s),card=$('#card'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DRIP=`<svg class="drip" viewBox="0 0 60 74" aria-hidden="true"><ellipse cx="30" cy="71" rx="16" ry="3" fill="rgba(11,79,138,.15)"/><path d="M30 2C30 2 4 34 4 46a26 26 0 0 0 52 0C56 34 30 2 30 2z" fill="#5cc7f2"/><path d="M18 30q-6 10-4 18" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/><ellipse class="eye" cx="22" cy="46" rx="3.5" ry="4.5" fill="#10304f"/><ellipse class="eye" cx="38" cy="46" rx="3.5" ry="4.5" fill="#10304f"/><circle cx="16" cy="54" r="3.5" fill="#ff8fa3" opacity=".6"/><circle cx="44" cy="54" r="3.5" fill="#ff8fa3" opacity=".6"/><path d="M24 56q6 5 12 0" stroke="#10304f" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>`;
+const helper=t=>`<div class="helper">${DRIP}<div class="bubble" id="bub">${t}</div></div>`;
+const mood=m=>{const d=card.querySelector('.drip');if(!d)return;d.classList.remove('yay','hmm');void d.offsetWidth;d.classList.add(m)};
+const say=t=>{const b=$('#bub');if(b)b.textContent=t};
+
+/* sounds */
+let AC=null,soundOn=true;addEventListener('pointerdown',()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.state==='suspended'&&AC.resume()}catch(e){}});
+function tone(f1,f2,d,type='sine',v=.16,dl=0){if(!soundOn||!AC)return;try{const t=AC.currentTime+dl,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const SFX={ok:()=>{tone(660,990,.15);tone(990,1320,.2,'sine',.14,.1)},no:()=>tone(240,170,.25,'triangle',.12),drop:()=>tone(1400,500,.18,'sine',.12),tada:()=>[523,659,784,1047].forEach((f,i)=>tone(f,f,.25,'triangle',.14,i*.1))};
+$('#snd').onclick=()=>{soundOn=!soundOn;$('#snd').setAttribute('aria-pressed',soundOn)};
+
+/* splash confetti */
+const cv=$('#fx'),cx=cv.getContext('2d');let bits=[],raf=0;
+function splash(n=70){if(RM)return;cv.width=innerWidth;cv.height=innerHeight;for(let i=0;i<n;i++)bits.push({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*13,vy:-Math.random()*13-4,r:3+Math.random()*5,c:['#5cc7f2','#1677c4','#ffc93c','#ff6b5a','#9be7ff'][i%5],l:0});if(!raf)raf=requestAnimationFrame(st)}
+function st(){cx.clearRect(0,0,cv.width,cv.height);bits=bits.filter(b=>b.l++<120);bits.forEach(b=>{b.vy+=.35;b.x+=b.vx;b.y+=b.vy;cx.fillStyle=b.c;cx.beginPath();cx.arc(b.x,b.y,b.r,0,7);cx.fill()});raf=bits.length?requestAnimationFrame(st):0}
+
+/* the tank */
+let score=0;const box=$('#box');for(let i=1;i<8;i++){const t=document.createElement('i');t.className='tick';t.style.bottom=(i*12.5)+'%';box.append(t)}
+const fill=()=>{$('#fill').style.height=(score/8*100)+'%';$('#tk').textContent=score+' / 8'};
+
+/* read aloud: clear American female voice first */
+const SY=window.speechSynthesis;let reading=false,VOICE=null;
+const FEM=['google us english','sfg','tpc','tpf','iob','iog','jenny','aria','ava','samantha','allison','susan','zira','emma','joanna'],MALE=/\b(alex|fred|daniel|david|guy|mark|tom|aaron|eric|ryan|brian|matthew|justin|iol|iom|tpd|male)\b/i;
+function pickV(){const v=SY.getVoices(),us=v.filter(x=>/en[-_]US/i.test(x.lang)),n=x=>x.name.toLowerCase();VOICE=FEM.map(f=>us.find(x=>n(x).includes(f))).find(Boolean)||us.find(x=>!MALE.test(x.name))||v.find(x=>/en[-_]IN/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
+if(SY){pickV();SY.addEventListener?.('voiceschanged',pickV)}else $('#read').hidden=true;
+function speak(){if(!SY||!reading)return;SY.cancel();const u=new SpeechSynthesisUtterance([...card.querySelectorAll('.q,.bubble,.op,.slot')].map(e=>e.textContent.replace(/_+/g,' blank ')).join('. '));if(VOICE){u.voice=VOICE;u.lang=VOICE.lang}else u.lang='en-US';u.rate=.88;u.pitch=1.05;SY.speak(u)}
+$('#read').onclick=()=>{reading=!reading;$('#read').setAttribute('aria-pressed',reading);reading?speak():SY.cancel()};
+
+/* the eight questions (sample content for a Class 3 EVS chapter on water) */
+const Q=[
+ {k:'tap',q:'Water turns into <span class="blank">____</span> when it is heated.',opts:['vapour','ice','sand'],a:0,hint:'Think of the steam from a hot cup of tea!',yes:'Yes! Heated water becomes water vapour.'},
+ {k:'tf',q:'It is okay to leave the tap running while we brush our teeth.',a:false,hint:'Every drop counts. What happens to the running water?',yes:'Right! Close the tap and save water.'},
+ {k:'tap',q:'Which way of bathing saves the most water?',opts:['A bucket and mug','A long shower','A running hose'],a:0,hint:'Which one uses a fixed amount of water?',yes:'Correct! A bucket bath saves lots of water.'},
+ {k:'match',q:'Match each one to its state.',left:['Ice','Water','Steam'],right:['Gas','Solid','Liquid'],pairs:{0:1,1:2,2:0},hint:'Ice is hard, water flows, steam floats away.',yes:'Super matching! Solid, liquid and gas.'},
+ {k:'label',q:'Label the water cycle. Tap a word, then tap its box.',words:['Evaporation','Condensation','Rain'],slots:[{x:24,y:62,w:0},{x:52,y:20,w:1},{x:80,y:56,w:2}],hint:'Water rises from the sea, forms clouds, then falls.',yes:'You labelled the whole water cycle!'},
+ {k:'order',q:'Put the steps of the water cycle in order. Tap them one by one.',items:['Clouds are formed','The sun heats the water','Rain falls back to the earth','Water vapour rises up'],order:[1,3,0,2],hint:'It all starts with the sun.',yes:'Perfect order, water cycle expert!'},
+ {k:'num',q:'Ravi uses 2 buckets of water every day. How many buckets does he use in one week?',a:14,hint:'A week has 7 days. 2 + 2 + 2 … seven times.',yes:'Yes! 2 × 7 = 14 buckets.'},
+ {k:'write',q:'Write one way you can save water at home.',hint:'Think about taps, buckets, leaks or plants.',yes:'What a smart idea! Every drop saved helps.'}
+];
+let i=-1,first=true;
+
+function head(n){return `<div class="qn"><span class="pill">Question ${n+1} of 8</span></div>`}
+function nav(){return `<div class="msg" id="msg"></div><div class="nav"><button class="go" id="nx" hidden>Next</button></div>`}
+function won(q){if(first){score++;fill()}mood('yay');say(q.yes);SFX.ok();SFX.drop();splash(40);$('#nx').hidden=false;$('#nx').focus();$('#nx').textContent=i===7?'See my score':'Next'}
+function miss(q){first=false;mood('hmm');say(q.hint);SFX.no()}
+
+function cover(){i=-1;score=0;fill();card.className='card cover';card.innerHTML=`<p class="qn"><span class="pill">✨ Studio · CSDAV Worksheet · Std 3 · EVS</span></p><h1 class="big">Drip's Water Journey</h1>${helper("Hi, I'm Drip! Answer my 8 questions about water. Every right answer fills our tank!")}<p class="note">A CSDAV Studio worksheet (sample).</p><div class="nav"><button class="go sun" id="start">Start the journey</button><button class="go" id="pr" style="background:#fff;color:var(--sea);box-shadow:0 6px 0 #cde9f7">Print a paper copy</button></div><div class="msg" id="msg"></div>`;
+ $('#start').onclick=()=>show(0);$('#pr').onclick=printIt;speak()}
+
+function show(n){i=n;first=true;const q=Q[n];card.className='card';
+ if(n>=8){return end()}
+ let body='';
+ if(q.k==='tap')body=`<div class="opts">${q.opts.map((o,j)=>`<button class="op" data-j="${j}">${o}</button>`).join('')}</div>`;
+ if(q.k==='tf')body=`<div class="opts"><button class="op" data-v="1">True</button><button class="op" data-v="0">False</button></div>`;
+ if(q.k==='match')body=`<div class="match" id="mt"><svg class="lines" id="ln"></svg>${q.left.map((l,j)=>`<button class="op" data-l="${j}" style="grid-column:1;grid-row:${j+1}">${l}</button>`).join('')}${q.right.map((r,j)=>`<button class="op" data-r="${j}" style="grid-column:2;grid-row:${j+1}">${r}</button>`).join('')}</div>`;
+ if(q.k==='label')body=`<div class="opts" id="wd">${q.words.map((w,j)=>`<button class="op" data-w="${j}">${w}</button>`).join('')}</div><div class="cycle"><svg viewBox="0 0 160 100" aria-hidden="true"><circle cx="138" cy="16" r="10" fill="#ffc93c"/><path d="M0 78 Q20 72 40 78 T80 78 V100 H0z" fill="#1677c4"/><path d="M80 82 L110 50 L140 82 L160 70 V100 H80z" fill="#6bbf6b"/><g fill="#fff" stroke="#b6d8ee"><ellipse cx="72" cy="22" rx="16" ry="8"/><ellipse cx="86" cy="18" rx="12" ry="8"/></g><g stroke="#1677c4" stroke-width="1.4" stroke-linecap="round">${[0,1,2,3].map(k=>`<line x1="${112+k*7}" y1="34" x2="${108+k*7}" y2="44"/>`).join('')}</g><g fill="none" stroke="#5cc7f2" stroke-width="1.6" stroke-dasharray="3 3"><path d="M30 72 Q34 50 60 30"/><path d="M96 24 Q112 26 118 32"/></g></svg>${q.slots.map((s,j)=>`<button class="slot" data-s="${j}" style="left:${s.x}%;top:${s.y}%">?</button>`).join('')}</div>`;
+ if(q.k==='order')body=`<div class="order">${q.items.map((t,j)=>`<button class="op" data-o="${j}"><i>?</i>${t}</button>`).join('')}</div>`;
+ if(q.k==='num')body=`<div><span class="ansbox" id="ab">?</span></div><div class="pad">${[1,2,3,4,5,6,7,8,9,0].map(d=>`<button data-d="${d}">${d}</button>`).join('')}</div><div class="nav"><button class="op" id="clr">Clear</button><button class="go sun" id="chk">Check</button></div>`;
+ if(q.k==='write')body=`<textarea id="ta" aria-label="Your answer" placeholder="Type your idea here…"></textarea><div class="nav"><button class="go sun" id="chk">Done</button></div>`;
+ card.innerHTML=head(n)+`<h2 class="q">${q.q}</h2>`+helper("Let's do this one together!")+body+nav();
+ $('#nx').onclick=()=>show(n+1);wire(q);speak();card.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'})}
+
+function wire(q){
+ if(q.k==='tap')card.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{if(!$('#nx').hidden)return;if(+b.dataset.j===q.a){b.classList.add('right');card.querySelector('.blank')&&(card.querySelector('.blank').textContent=q.opts[q.a]);won(q)}else{b.classList.add('wrong');miss(q)}});
+ if(q.k==='tf')card.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{if(!$('#nx').hidden)return;if((b.dataset.v==='1')===q.a){b.classList.add('right');won(q)}else{b.classList.add('wrong');miss(q)}});
+ if(q.k==='match'){let sel=null,done=0;const ln=$('#ln'),mt=$('#mt');
+  const line=(a,b,col)=>{const r=mt.getBoundingClientRect(),p=a.getBoundingClientRect(),s=b.getBoundingClientRect();ln.insertAdjacentHTML('beforeend',`<line x1="${p.right-r.left}" y1="${p.top+p.height/2-r.top}" x2="${s.left-r.left}" y2="${s.top+s.height/2-r.top}" stroke="${col}" stroke-width="4" stroke-linecap="round"/>`)};
+  card.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{if(b.classList.contains('right'))return;card.querySelectorAll('[data-l]').forEach(x=>x.classList.remove('sel'));sel=b;b.classList.add('sel')});
+  card.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{if(!sel||b.classList.contains('right'))return;const l=+sel.dataset.l;if(q.pairs[l]===+b.dataset.r){sel.classList.remove('sel');sel.classList.add('right');b.classList.add('right');line(sel,b,'#22a35a');SFX.drop();sel=null;if(++done===3)won(q)}else{b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),400);miss(q)}})}
+ if(q.k==='label'){let w=null,done=0;card.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{if(b.disabled)return;card.querySelectorAll('[data-w]').forEach(x=>x.classList.remove('sel'));w=b;b.classList.add('sel')});
+  card.querySelectorAll('[data-s]').forEach(s=>s.onclick=()=>{if(!w||s.classList.contains('right'))return;const ok=q.slots[+s.dataset.s].w===+w.dataset.w;if(ok){s.textContent=w.textContent;s.classList.add('right');w.classList.remove('sel');w.classList.add('right');w.disabled=true;w=null;SFX.drop();if(++done===3)won(q)}else{s.classList.add('wrong');setTimeout(()=>s.classList.remove('wrong'),400);miss(q)}})}
+ if(q.k==='order'){let step=0;card.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{if(b.classList.contains('done'))return;if(+b.dataset.o===q.order[step]){b.classList.add('done','right');b.querySelector('i').textContent=++step;SFX.drop();if(step===4)won(q)}else{b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),400);miss(q)}})}
+ if(q.k==='num'){let v='';const ab=$('#ab');card.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(v.length<3){v+=b.dataset.d;ab.textContent=v}});$('#clr').onclick=()=>{v='';ab.textContent='?'};
+  $('#chk').onclick=()=>{if(!$('#nx').hidden||!v)return;if(+v===q.a){ab.style.background='#22a35a';ab.style.color='#fff';won(q)}else{miss(q);v='';ab.textContent='?'}}}
+ if(q.k==='write')$('#chk').onclick=()=>{if(!$('#nx').hidden)return;const t=$('#ta').value.trim();if(t.split(/\s+/).length<3){say('Write a little more: at least three words!');mood('hmm');return}$('#ta').readOnly=true;won(q)}
+}
+
+function end(){i=8;card.className='card end';const s=score;const st=s>=7?3:s>=5?2:s>=3?1:0;
+ card.innerHTML=`<h2 class="q">You filled ${s} of 8!</h2><div class="stars">${[0,1,2].map(k=>`<span class="${k<st?'on':''}" style="animation-delay:${k*.25}s">★</span>`).join('')}</div>${helper(s===8?'Wow, a full tank! You are a true water saver!':s>=5?'Great job! Try again to fill the whole tank.':'Good try! Every drop counts. Shall we try again?')}<div class="nav" style="justify-content:center"><button class="go sun" id="again">Try again</button><button class="go" id="pr">Print a paper copy</button></div><div class="msg" id="msg"></div>`;
+ SFX.tada();splash(s===8?160:80);$('#again').onclick=cover;$('#pr').onclick=printIt;speak()}
+
+function printIt(){const w=document.createElement('div');w.style.cssText='position:absolute;left:-9999px';document.body.append(w);
+ const html=`<h1>Drip's Water Journey</h1><p>CSDAV Studio Worksheet · Std 3 · EVS · Name: ____________________ Date: __________</p><ol>`+Q.map(q=>`<li style="margin:14px 0"><b>${q.q.replace(/<[^>]+>/g,'').replace('____','_______')}</b><br>`+(q.k==='tap'?q.opts.map(o=>'○ '+o).join('&nbsp;&nbsp; '):q.k==='tf'?'○ True &nbsp;&nbsp; ○ False':q.k==='match'?q.left.map((l,j)=>`${l} ........ ${q.right[j]}`).join('<br>'):q.k==='label'?'Words: '+q.words.join(', ')+'<br>1. ____________ 2. ____________ 3. ____________':q.k==='order'?q.items.map(t=>'( &nbsp; ) '+t).join('<br>'):'<br>__________________________________________')+`</li>`).join('')+`</ol>`;
+ try{const p=window.open('','_blank');if(!p)throw 0;p.document.write(`<html><head><title>Worksheet</title><style>body{font:16px/1.5 sans-serif;padding:30px}</style></head><body>${html}<script>print()<\/script></body></html>`);p.document.close()}catch(e){const m=$('#msg');if(m)m.textContent='Printing works on the school website. Open this worksheet there to print it.'}
+ w.remove()}
+
+cover();
+}
+</script>
+</body>
+</html>
