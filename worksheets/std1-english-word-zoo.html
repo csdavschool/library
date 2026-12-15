@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gajju's Word Zoo</title>
+<meta name="claude:search" content="An interactive Class 1 English grammar worksheet set in a bright zoo with Gajju the baby elephant. Children choose is/am/are and was/were, pick singular and plural nouns, and build questions from sentences.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:radial-gradient(circle at 12% 18%,#fff7c2 0 90px,transparent 91px),radial-gradient(circle at 88% 80%,#c7f0d8 0 140px,transparent 141px),linear-gradient(180deg,#bfe9ff 0%,#e8f8ff 55%,#c9efb4 55%,#a6e08a 100%);--ink:#1e3a2b;--bar:#2f9e5b;--barink:#fff;--card:#fffdf5;--soft:#ffe7c2;--acc:#ff8a1f;--accdark:#c25e00;--acc2:#2f9e5b;--acc2dark:#1d6e3d;--btnink:#fff;--ok:#2f9e5b;--bad:#e5484d;--opline:#ffb15c;--opbg:#fff;--mline:#2f9e5b;--mbg:#ecfbe9;--mfill:linear-gradient(0deg,#2f9e5b,#9be15d);--rad:28px;--oprad:18px;--mrad:40px;--fh:"Baloo 2",system-ui,sans-serif;--fb:Nunito,system-ui,sans-serif;--titlec:#ff8a1f;--shadow:0 12px 0 #2f9e5b33,0 20px 40px #1e3a2b22;--cardborder:4px solid #ffcf8a}
+.wcard::before{content:"🦒 🐒 🦓 🐘 🦁";position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:26px;letter-spacing:6px;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,-6px)}}
+.scene{position:fixed;inset:auto 0 0 0;height:120px;z-index:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg class="scene" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70q60-40 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0V120H0z" fill="#7fcf63"/><g fill="#5bb043"><circle cx="90" cy="60" r="26"/><circle cx="470" cy="55" r="30"/><circle cx="860" cy="58" r="24"/><circle cx="1130" cy="52" r="32"/></g></svg>
+<script>
+window.WS={title:"Gajju's Word Zoo",cls:'Std 1',subject:'English',topic:'Grammar · is, am, are · was, were · One and many · Asking questions',lang:'en-US',by:'classroom',
+ intro:"Hello! I'm Gajju, the baby elephant. Help me feed the zoo animals by getting each word right. 20 treats to give!",
+ nudge:'Read it aloud. Which word sounds right?',
+ ui:{start:"Let's go to the zoo!",meter:'Treats'},
+ meterIcon:'<svg class="mi" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14q12-10 24 0l-3 20H11z" fill="#ffcf8a" stroke="#c25e00" stroke-width="2"/><circle cx="14" cy="12" r="5" fill="#e5484d"/><circle cx="22" cy="9" r="5" fill="#ffd84d"/><circle cx="28" cy="13" r="5" fill="#9be15d"/></svg>',
+ confetti:['#ff8a1f','#2f9e5b','#ffd84d','#5ec8ff','#e5484d'],
+ helper:'<svg class="hlp" viewBox="0 0 80 84" aria-hidden="true"><ellipse cx="16" cy="36" rx="14" ry="18" fill="#a9b9d6" stroke="#4b5d80" stroke-width="2.5"/><ellipse cx="64" cy="36" rx="14" ry="18" fill="#a9b9d6" stroke="#4b5d80" stroke-width="2.5"/><ellipse cx="17" cy="37" rx="7" ry="10" fill="#f5b6c8"/><ellipse cx="63" cy="37" rx="7" ry="10" fill="#f5b6c8"/><ellipse cx="40" cy="64" rx="22" ry="18" fill="#bccae3" stroke="#4b5d80" stroke-width="2.5"/><circle cx="40" cy="36" r="22" fill="#bccae3" stroke="#4b5d80" stroke-width="2.5"/><path d="M40 44q-2 16 6 24q4 4 8 0" fill="none" stroke="#4b5d80" stroke-width="7" stroke-linecap="round"/><path d="M40 44q-2 16 6 24q4 4 8 0" fill="none" stroke="#bccae3" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="32" r="4" fill="#fff"/><circle cx="48" cy="32" r="4" fill="#fff"/><ellipse class="eye" cx="33" cy="33" rx="2" ry="2.6" fill="#1e3a2b"/><ellipse class="eye" cx="49" cy="33" rx="2" ry="2.6" fill="#1e3a2b"/><circle cx="28" cy="42" r="3" fill="#f5b6c8"/><circle cx="52" cy="42" r="3" fill="#f5b6c8"/><path d="M30 14q10-8 20 0" fill="#ff8a1f" stroke="#c25e00" stroke-width="2"/></svg>',
+ endPerfect:'All 20 treats given! The whole zoo is cheering for you!',endGood:'Yummy! Most animals are fed. Try the tricky ones again!',endTry:"The animals are still hungry. Let's feed them once more!",
+ endTitle:(s,n)=>'Treats given: '+s+' / '+n,
+ questions:[
+  {k:'tap',q:'Fill in: <b>is, am</b> or <b>are</b>?<br>She ___ my best friend.',opts:['is','am','are'],a:0,hint:'"She" is one person. One person → is.',yes:'Yes! She is my best friend.'},
+  {k:'tap',q:'Fill in: <b>is, am</b> or <b>are</b>?<br>I ___ ready for school.',opts:['is','am','are'],a:1,hint:'"I" always goes with "am".',yes:'Right! I am ready for school.'},
+  {k:'tap',q:'Fill in: <b>is, am</b> or <b>are</b>?<br>The flowers ___ beautiful.',opts:['is','am','are'],a:2,hint:'"Flowers" means many. Many → are.',yes:'Lovely! The flowers are beautiful.'},
+  {k:'tap',q:'Fill in: <b>is, am</b> or <b>are</b>?<br>He ___ a good boy.',opts:['is','am','are'],a:0,hint:'"He" is one person. One person → is.',yes:'Correct! He is a good boy.'},
+  {k:'tap',q:'Fill in: <b>is, am</b> or <b>are</b>?<br>The children ___ playing outside.',opts:['is','am','are'],a:2,hint:'"Children" means many. Many → are.',yes:'Yes! The children are playing outside.'},
+  {k:'tap',q:'Fill in: <b>was</b> or <b>were</b>?<br>My mother ___ busy yesterday.',opts:['was','were'],a:0,hint:'One person in the past → was.',yes:'Right! My mother was busy yesterday.'},
+  {k:'tap',q:'Fill in: <b>was</b> or <b>were</b>?<br>The boys ___ in the classroom.',opts:['was','were'],a:1,hint:'"Boys" means many. Many in the past → were.',yes:'Yes! The boys were in the classroom.'},
+  {k:'tap',q:'Fill in: <b>was</b> or <b>were</b>?<br>It ___ a rainy day.',opts:['was','were'],a:0,hint:'"It" is one thing → was.',yes:'Splash! It was a rainy day.'},
+  {k:'tap',q:'Fill in: <b>was</b> or <b>were</b>?<br>We ___ at the zoo last Sunday.',opts:['was','were'],a:1,hint:'"We" always goes with "were".',yes:'Yay! We were at the zoo last Sunday.'},
+  {k:'tap',q:'Fill in: <b>was</b> or <b>were</b>?<br>The dogs ___ hungry.',opts:['was','were'],a:1,hint:'"Dogs" means many → were.',yes:'Woof! The dogs were hungry.'},
+  {k:'tap',q:'One and many.<br>One dog → Two ___',opts:['dog','dogs','doges'],a:1,hint:'For many, just add "s".',yes:'Yes! One dog, two dogs.'},
+  {k:'tap',q:'One and many.<br>Four apples → One ___',opts:['apples','apple','appl'],a:1,hint:'For one, take away the "s".',yes:'Crunch! One apple.'},
+  {k:'tap',q:'One and many.<br>One pencil → Five ___',opts:['pencil','pencilies','pencils'],a:2,hint:'For many, just add "s".',yes:'Right! Five pencils.'},
+  {k:'tap',q:'One and many.<br>Many stars → One ___',opts:['star','stars','stares'],a:0,hint:'For one, take away the "s".',yes:'Twinkle! One star.'},
+  {k:'tap',q:'One and many.<br>Three boxes → One ___',opts:['boxe','boxes','box'],a:2,hint:'Box becomes boxes. Take away "es" for one.',yes:'Yes! One box.'},
+  {k:'order',q:'Make it a question! Tap the words in order.<br><i>She is a good singer.</i>',items:['Is','she','a good singer?'],hint:'A question starts with "Is".',yes:'Is she a good singer? Yes!'},
+  {k:'order',q:'Make it a question! Tap the words in order.<br><i>They are playing football.</i>',items:['Are','they','playing football?'],hint:'A question starts with "Are".',yes:'Are they playing football? Goal!'},
+  {k:'order',q:'Make it a question! Tap the words in order.<br><i>He is my brother.</i>',items:['Is','he','my brother?'],hint:'Move "is" to the front.',yes:'Is he my brother? Perfect!'},
+  {k:'order',q:'Make it a question! Tap the words in order.<br><i>The children are happy.</i>',items:['Are','the children','happy?'],hint:'Move "are" to the front.',yes:'Are the children happy? Yes, they are!'},
+  {k:'order',q:'Make it a question! Tap the words in order.<br><i>It is a beautiful flower.</i>',items:['Is','it','a beautiful flower?'],hint:'Move "is" to the front.',yes:'Is it a beautiful flower? Super!'}
+ ]};
+</script>
+<script src="engine.js"></script>
+</body></html>

@@ -12,6 +12,7 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px soli
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .wtop{position:relative;z-index:2;display:flex;align-items:center;gap:12px;padding:12px max(3vw,14px);background:var(--bar);color:var(--barink)}
 .wtop .t{flex:1;display:grid}.wtop b{font:700 20px var(--fh)}.wtop small{opacity:.85;font-weight:700;font-size:13px}
+.badge.cls{background:linear-gradient(90deg,#9aa0a8,#eef0f3,#9aa0a8);color:#2b2f36}
 .badge{padding:3px 10px;border-radius:999px;background:linear-gradient(90deg,#c99a2e,#f6dc8a,#c99a2e);color:#3a2a08;font:800 12px var(--fb);letter-spacing:.06em;white-space:nowrap}
 .ic{width:46px;height:46px;flex:none;border-radius:50%;border:2px solid currentColor;opacity:.9;background:transparent;display:grid;place-items:center}
 .ic[aria-pressed=true]{background:var(--acc2);color:var(--btnink);border-color:var(--acc2);opacity:1}
@@ -68,7 +69,7 @@ textarea{width:100%;min-height:110px;padding:14px;border-radius:16px;border:3px 
 @media print{.wtop,.meter,.nav,.helper,.scene{display:none!important}body{background:#fff}.wcard{box-shadow:none}}`;
 document.head.insertAdjacentHTML('beforeend',`<style>${css}</style>`);
 
-document.body.insertAdjacentHTML('beforeend',`<header class="wtop">${W.logo||''}<div class="t"><b>${esc(W.title)}</b><small>CSDAV Worksheet · ${esc(W.cls)} · ${esc(W.subject)}</small></div><span class="badge">✨ STUDIO</span>
+document.body.insertAdjacentHTML('beforeend',`<header class="wtop">${W.logo||''}<div class="t"><b>${esc(W.title)}</b><small>CSDAV Worksheet · ${esc(W.cls)} · ${esc(W.subject)}</small></div>${W.by==='classroom'?'<span class="badge cls">🏫 CLASSROOM</span>':'<span class="badge">✨ STUDIO</span>'}
 <button class="ic" id="read" aria-pressed="false" aria-label="Read to me" title="Read to me"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <button class="ic" id="snd" aria-pressed="true" aria-label="Sounds" title="Sounds"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="16.5" cy="16" r="2.5" fill="currentColor"/></svg></button></header>
 <main class="wstage"><section class="wcard" id="card" aria-live="polite"></section><aside class="meter" aria-label="${esc(UI.meter)}">${W.meterIcon||''}<span class="lbl">${esc(UI.meter)}</span><div class="box" id="box"><div class="fill" id="fill"></div></div><span id="tk">0 / ${N}</span></aside></main>
