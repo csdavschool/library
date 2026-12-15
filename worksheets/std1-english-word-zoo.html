@@ -1,49 +1,257 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gajju's Word Zoo</title>
-<meta name="claude:search" content="An interactive Class 1 English grammar worksheet set in a bright zoo with Gajju the baby elephant. Children choose is/am/are and was/were, pick singular and plural nouns, and build questions from sentences.">
+<meta name="claude:search" content="A hands-on, animated Class 1 English grammar worksheet set in a zoo with Gajju the baby elephant. Each part opens with a moving demo, then children choose is/am/are and was/were in living scenes, watch nouns multiply or shrink for singular and plural, and move the word carriage to the front of a sentence train to make questions.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:radial-gradient(circle at 12% 18%,#fff7c2 0 90px,transparent 91px),radial-gradient(circle at 88% 80%,#c7f0d8 0 140px,transparent 141px),linear-gradient(180deg,#bfe9ff 0%,#e8f8ff 55%,#c9efb4 55%,#a6e08a 100%);--ink:#1e3a2b;--bar:#2f9e5b;--barink:#fff;--card:#fffdf5;--soft:#ffe7c2;--acc:#ff8a1f;--accdark:#c25e00;--acc2:#2f9e5b;--acc2dark:#1d6e3d;--btnink:#fff;--ok:#2f9e5b;--bad:#e5484d;--opline:#ffb15c;--opbg:#fff;--mline:#2f9e5b;--mbg:#ecfbe9;--mfill:linear-gradient(0deg,#2f9e5b,#9be15d);--rad:28px;--oprad:18px;--mrad:40px;--fh:"Baloo 2",system-ui,sans-serif;--fb:Nunito,system-ui,sans-serif;--titlec:#ff8a1f;--shadow:0 12px 0 #2f9e5b33,0 20px 40px #1e3a2b22;--cardborder:4px solid #ffcf8a}
-.wcard::before{content:"🦒 🐒 🦓 🐘 🦁";position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:26px;letter-spacing:6px;animation:bob 2.4s ease-in-out infinite}
-@keyframes bob{50%{transform:translate(-50%,-6px)}}
-.scene{position:fixed;inset:auto 0 0 0;height:120px;z-index:0;pointer-events:none}
+/* VOICE: warm, playful zoo guide for six-year-olds. IDEA: grammar you can see happen. PICTURE: sky, grass, Gajju the elephant, animals waiting for treats.
+   COLOUR and TYPE: sky blue, leaf green, mango orange, sunny yellow; Baloo 2 headings, Nunito text. LAYOUT: one big card, a living scene on top, words below. */
+:root{color-scheme:light;--ink:#1e3a2b;--leaf:#2f9e5b;--leafd:#1d6e3d;--mango:#ff8a1f;--mangod:#c25e00;--sun:#ffd84d;--sky:#5ec8ff;--red:#e5484d;--card:#fffdf5;--soft:#ffe9c9}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font:700 18px/1.45 Nunito,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#bfe9ff 0%,#e8f8ff 52%,#c9efb4 52%,#a6e08a 100%);background-attachment:fixed;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 18px;background:var(--leaf);color:#fff;box-shadow:0 4px 0 var(--leafd)}
+.bar .t{flex:1;min-width:0}.bar b{display:block;font:800 22px/1.1 "Baloo 2",sans-serif}.bar small{font-size:13px;opacity:.9}
+.badge{padding:3px 11px;border-radius:999px;background:linear-gradient(90deg,#9aa0a8,#eef0f3,#9aa0a8);color:#2b2f36;font:900 12px Nunito;letter-spacing:.06em;white-space:nowrap}
+.ic{width:44px;height:44px;border-radius:50%;border:2px solid #ffffff99;background:transparent;color:#fff;display:grid;place-items:center}
+.ic[aria-pressed="true"]{background:#ffffff33;border-color:#fff}
+main{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:22px 14px 120px}
+.zoo{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:0 0 14px}
+.zoo span{font-size:24px;filter:grayscale(1) opacity(.35);transition:filter .4s}
+.zoo span.fed{filter:none;animation:hop .6s}
+.card{position:relative;background:var(--card);border:4px solid #ffcf8a;border-radius:30px;box-shadow:0 12px 0 #2f9e5b33,0 22px 44px #1e3a2b22;padding:22px clamp(16px,3vw,34px) 26px;min-height:560px}
+.top{display:flex;gap:8px;flex-wrap:wrap}.pill{padding:3px 12px;border-radius:999px;background:var(--soft);font-size:14px}
+h1{font:800 clamp(40px,7vw,68px)/1 "Baloo 2",sans-serif;color:var(--mango);margin:16px 0 6px}
+h2.sent{font:800 clamp(26px,4.4vw,40px)/1.25 "Baloo 2",sans-serif;margin:16px 0 12px;text-align:center}
+.blank{display:inline-block;min-width:3.2em;border-bottom:5px dashed var(--mango);color:var(--mango);text-align:center}
+.blank.fill{border-bottom-style:solid;border-color:var(--leaf);color:var(--leaf);animation:drop .5s cubic-bezier(.3,1.6,.5,1)}
+.sfx{color:var(--red);text-decoration:underline wavy}
+.opts{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:6px 0 8px}
+.op{min-width:120px;padding:12px 22px;border-radius:22px;border:4px solid #ffb15c;background:#fff;font:800 30px "Baloo 2",sans-serif;box-shadow:0 6px 0 #ffb15c;transition:transform .12s}
+.op:active{transform:translateY(4px);box-shadow:0 2px 0 #ffb15c}
+.op.right{border-color:var(--leaf);background:#e3f8e6;box-shadow:0 6px 0 var(--leaf)}
+.op.no{animation:shake .45s;border-color:var(--red);box-shadow:0 6px 0 var(--red)}
+.helper{display:flex;align-items:center;gap:12px;margin:12px auto 0;max-width:640px}
+.hlp{width:76px;flex:none}.hlp.happy{animation:hop .7s}.hlp.hmm{animation:tilt .7s}
+.bubble{position:relative;background:var(--soft);padding:10px 16px;border-radius:18px;font-size:17px}
+.bubble::before{content:"";position:absolute;left:-10px;top:50%;margin-top:-9px;border:9px solid transparent;border-right-color:var(--soft);border-left:0}
+.nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+.go{padding:12px 28px;border-radius:999px;border:0;background:var(--leaf);color:#fff;font:800 22px "Baloo 2",sans-serif;box-shadow:0 6px 0 var(--leafd)}
+.go.alt{background:var(--mango);box-shadow:0 6px 0 var(--mangod)}
+.go.ghost{background:#fff;color:var(--leafd);border:3px solid var(--leaf);box-shadow:none}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 var(--leafd)}
+/* living scene */
+.scene{position:relative;height:250px;border-radius:24px;overflow:hidden;margin-top:14px;border:3px solid #cfe9c2}
+.scene.s0{background:linear-gradient(#c9eeff 0 60%,#9fdc7c 60%)}
+.scene.s1{background:linear-gradient(#ffe8c4 0 60%,#d8c08a 60%);filter:saturate(.95)}
+.scene.s2{background:linear-gradient(#fff6dc,#ffe7b3);display:flex;align-items:center;justify-content:center;gap:2%}
+.scene.s3{background:linear-gradient(#cdeeff 0 66%,#b9a27a 66% 70%,#9dd47e 70%)}
+.act{position:absolute;transform:translate(-50%,-50%);line-height:1;user-select:none}
+.act.in{animation:popin .55s cubic-bezier(.3,1.6,.5,1) both}
+.win .act.wave{animation:wave .6s ease-in-out 3}
+.win .act.bounce{animation:hop .55s ease-in-out 3}
+.win .act.grow{animation:bloom 1.2s ease-in-out}
+.win .act.spin{animation:spin 1s ease-in-out}
+.win .act.shake{animation:shake .4s 3}
+.tag{position:absolute;top:10px;left:50%;transform:translateX(-50%);padding:4px 14px;border-radius:999px;background:#fff;border:3px solid var(--mango);font:800 18px "Baloo 2";opacity:0;transition:opacity .3s}
+.tag.show{opacity:1;animation:hop .5s}
+.when{position:absolute;top:10px;left:12px;display:flex;align-items:center;gap:8px;padding:5px 14px;border-radius:14px;background:#fff8;font:800 18px "Baloo 2"}
+.when .clk{display:inline-block;animation:rewind 1.4s ease-in-out}
+.heart{position:absolute;font-size:28px;animation:float 1.6s ease-out forwards}
+.drop{position:absolute;top:-20px;width:3px;height:16px;border-radius:2px;background:#4a9bd9;animation:rain .9s linear infinite}
+.tray{flex:1;max-width:44%;height:86%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:#fff;border-radius:20px;border:3px dashed #ffb15c;padding:10px}
+.objs{flex:1;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:4px;font-size:42px;line-height:1}
+.objs span{display:inline-block}
+.objs.ghost span{filter:grayscale(1) opacity(.25)}
+.win .objs.ghost span{filter:none;animation:popin .5s cubic-bezier(.3,1.6,.5,1) both}
+.objs span.pop.bye{animation:flyaway .8s ease-in forwards}
+.tray b{font:800 22px "Baloo 2"}
+.arrow{font-size:40px;color:var(--mango)}
+.track{position:absolute;left:0;right:0;top:66%;height:8px;background:repeating-linear-gradient(90deg,#7a5c3a 0 10px,transparent 10px 26px)}
+.train{position:absolute;left:12px;right:12px;top:30%;display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap}
+.eng{font-size:62px;line-height:1;transform:scaleX(-1)}
+.car{position:relative;padding:12px 16px 16px;border-radius:12px 12px 4px 4px;border:0;background:var(--sky);color:#fff;font:800 clamp(20px,3.2vw,28px) "Baloo 2";box-shadow:0 5px 0 #2e86b8;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.car:nth-of-type(3n+2){background:var(--mango);box-shadow:0 5px 0 var(--mangod)}
+.car:nth-of-type(3n){background:var(--leaf);box-shadow:0 5px 0 var(--leafd)}
+.car::after{content:"● ●";position:absolute;left:0;right:0;bottom:-16px;text-align:center;color:#333;font-size:16px;letter-spacing:10px}
+.car.end{background:#fff;color:var(--ink);box-shadow:0 5px 0 #bbb;min-width:52px}
+.car.no{animation:shake .45s}
+.car.lift{transform:translateY(-70px) rotate(-6deg)}
+.car.land{animation:land .6s cubic-bezier(.3,1.6,.5,1)}
+.car.q{background:var(--sun);color:var(--ink);animation:hop .6s 2}
+.demo{display:grid;gap:14px;margin:16px 0}
+.row{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:10px 14px;border-radius:20px;background:#fff;border:3px solid #ffe0b3;opacity:0;transform:translateY(16px);transition:.5s}
+.row.on{opacity:1;transform:none}
+.row .em{font-size:40px}.row .w{font:800 30px "Baloo 2";color:var(--leaf)}.row .x{font-size:28px;color:var(--mango)}
+.stars{font-size:54px;letter-spacing:6px;text-align:center;margin:10px 0}
+.note{font-size:14px;opacity:.75;text-align:center;margin:6px 0 0}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+.hills{position:fixed;left:0;right:0;bottom:0;height:110px;z-index:0;pointer-events:none}
+@keyframes hop{50%{transform:translateY(-12px)}}
+@keyframes tilt{30%{transform:rotate(-10deg)}70%{transform:rotate(8deg)}}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes drop{from{transform:translateY(-40px) scale(1.4);opacity:0}}
+@keyframes popin{from{transform:translate(-50%,-50%) scale(0);opacity:0}}
+.objs span.pop{animation:pop2 .5s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop2{from{transform:scale(0);opacity:0}}
+@keyframes wave{50%{transform:translate(-50%,-50%) rotate(14deg)}}
+.win .act.bounce,.win .act.wave{}
+@keyframes bloom{50%{transform:translate(-50%,-60%) scale(1.35)}}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes float{to{transform:translateY(-120px) scale(1.4);opacity:0}}
+@keyframes rain{to{transform:translateY(290px)}}
+@keyframes rewind{to{transform:rotate(-720deg)}}
+@keyframes flyaway{to{transform:translate(160px,-160px) rotate(40deg) scale(.4);opacity:0}}
+@keyframes land{from{transform:translateY(-70px)}}
+@media(max-width:640px){.bar b{font-size:18px}.bar small{display:none}.card{padding:16px 12px 20px;min-height:0}.scene{height:210px}.op{min-width:92px;font-size:26px;padding:10px 16px}.objs{font-size:30px}.tray b{font-size:17px}.eng{font-size:44px}.hlp{width:58px}.bubble{font-size:15px}}
+@media print{.bar,.zoo,.nav,.helper,.hills{display:none!important}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<svg class="scene" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70q60-40 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0V120H0z" fill="#7fcf63"/><g fill="#5bb043"><circle cx="90" cy="60" r="26"/><circle cx="470" cy="55" r="30"/><circle cx="860" cy="58" r="24"/><circle cx="1130" cy="52" r="32"/></g></svg>
+<header class="bar"><div class="t"><b>Gajju's Word Zoo</b><small>CSDAV Worksheet · Std 1 · English</small></div><span class="badge">🏫 CLASSROOM</span>
+<button class="ic" id="read" aria-pressed="false" aria-label="Read to me" title="Read to me"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button class="ic" id="snd" aria-pressed="true" aria-label="Sounds" title="Sounds"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="16.5" cy="16" r="2.5" fill="currentColor"/></svg></button></header>
+<main><div class="zoo" id="zoo" aria-label="Animals fed"></div><section class="card" id="card" aria-live="polite"></section></main>
+<svg class="hills" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60q60-40 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0V110H0z" fill="#7fcf63"/></svg>
+<canvas id="fx" aria-hidden="true"></canvas>
 <script>
-window.WS={title:"Gajju's Word Zoo",cls:'Std 1',subject:'English',topic:'Grammar · is, am, are · was, were · One and many · Asking questions',lang:'en-US',by:'classroom',
- intro:"Hello! I'm Gajju, the baby elephant. Help me feed the zoo animals by getting each word right. 20 treats to give!",
- nudge:'Read it aloud. Which word sounds right?',
- ui:{start:"Let's go to the zoo!",meter:'Treats'},
- meterIcon:'<svg class="mi" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14q12-10 24 0l-3 20H11z" fill="#ffcf8a" stroke="#c25e00" stroke-width="2"/><circle cx="14" cy="12" r="5" fill="#e5484d"/><circle cx="22" cy="9" r="5" fill="#ffd84d"/><circle cx="28" cy="13" r="5" fill="#9be15d"/></svg>',
- confetti:['#ff8a1f','#2f9e5b','#ffd84d','#5ec8ff','#e5484d'],
- helper:'<svg class="hlp" viewBox="0 0 80 84" aria-hidden="true"><ellipse cx="16" cy="36" rx="14" ry="18" fill="#a9b9d6" stroke="#4b5d80" stroke-width="2.5"/><ellipse cx="64" cy="36" rx="14" ry="18" fill="#a9b9d6" stroke="#4b5d80" stroke-width="2.5"/><ellipse cx="17" cy="37" rx="7" ry="10" fill="#f5b6c8"/><ellipse cx="63" cy="37" rx="7" ry="10" fill="#f5b6c8"/><ellipse cx="40" cy="64" rx="22" ry="18" fill="#bccae3" stroke="#4b5d80" stroke-width="2.5"/><circle cx="40" cy="36" r="22" fill="#bccae3" stroke="#4b5d80" stroke-width="2.5"/><path d="M40 44q-2 16 6 24q4 4 8 0" fill="none" stroke="#4b5d80" stroke-width="7" stroke-linecap="round"/><path d="M40 44q-2 16 6 24q4 4 8 0" fill="none" stroke="#bccae3" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="32" r="4" fill="#fff"/><circle cx="48" cy="32" r="4" fill="#fff"/><ellipse class="eye" cx="33" cy="33" rx="2" ry="2.6" fill="#1e3a2b"/><ellipse class="eye" cx="49" cy="33" rx="2" ry="2.6" fill="#1e3a2b"/><circle cx="28" cy="42" r="3" fill="#f5b6c8"/><circle cx="52" cy="42" r="3" fill="#f5b6c8"/><path d="M30 14q10-8 20 0" fill="#ff8a1f" stroke="#c25e00" stroke-width="2"/></svg>',
- endPerfect:'All 20 treats given! The whole zoo is cheering for you!',endGood:'Yummy! Most animals are fed. Try the tricky ones again!',endTry:"The animals are still hungry. Let's feed them once more!",
- endTitle:(s,n)=>'Treats given: '+s+' / '+n,
- questions:[
-  {k:'tap',q:'Fill in: <b>is, am</b> or <b>are</b>?<br>She ___ my best friend.',opts:['is','am','are'],a:0,hint:'"She" is one person. One person → is.',yes:'Yes! She is my best friend.'},
-  {k:'tap',q:'Fill in: <b>is, am</b> or <b>are</b>?<br>I ___ ready for school.',opts:['is','am','are'],a:1,hint:'"I" always goes with "am".',yes:'Right! I am ready for school.'},
-  {k:'tap',q:'Fill in: <b>is, am</b> or <b>are</b>?<br>The flowers ___ beautiful.',opts:['is','am','are'],a:2,hint:'"Flowers" means many. Many → are.',yes:'Lovely! The flowers are beautiful.'},
-  {k:'tap',q:'Fill in: <b>is, am</b> or <b>are</b>?<br>He ___ a good boy.',opts:['is','am','are'],a:0,hint:'"He" is one person. One person → is.',yes:'Correct! He is a good boy.'},
-  {k:'tap',q:'Fill in: <b>is, am</b> or <b>are</b>?<br>The children ___ playing outside.',opts:['is','am','are'],a:2,hint:'"Children" means many. Many → are.',yes:'Yes! The children are playing outside.'},
-  {k:'tap',q:'Fill in: <b>was</b> or <b>were</b>?<br>My mother ___ busy yesterday.',opts:['was','were'],a:0,hint:'One person in the past → was.',yes:'Right! My mother was busy yesterday.'},
-  {k:'tap',q:'Fill in: <b>was</b> or <b>were</b>?<br>The boys ___ in the classroom.',opts:['was','were'],a:1,hint:'"Boys" means many. Many in the past → were.',yes:'Yes! The boys were in the classroom.'},
-  {k:'tap',q:'Fill in: <b>was</b> or <b>were</b>?<br>It ___ a rainy day.',opts:['was','were'],a:0,hint:'"It" is one thing → was.',yes:'Splash! It was a rainy day.'},
-  {k:'tap',q:'Fill in: <b>was</b> or <b>were</b>?<br>We ___ at the zoo last Sunday.',opts:['was','were'],a:1,hint:'"We" always goes with "were".',yes:'Yay! We were at the zoo last Sunday.'},
-  {k:'tap',q:'Fill in: <b>was</b> or <b>were</b>?<br>The dogs ___ hungry.',opts:['was','were'],a:1,hint:'"Dogs" means many → were.',yes:'Woof! The dogs were hungry.'},
-  {k:'tap',q:'One and many.<br>One dog → Two ___',opts:['dog','dogs','doges'],a:1,hint:'For many, just add "s".',yes:'Yes! One dog, two dogs.'},
-  {k:'tap',q:'One and many.<br>Four apples → One ___',opts:['apples','apple','appl'],a:1,hint:'For one, take away the "s".',yes:'Crunch! One apple.'},
-  {k:'tap',q:'One and many.<br>One pencil → Five ___',opts:['pencil','pencilies','pencils'],a:2,hint:'For many, just add "s".',yes:'Right! Five pencils.'},
-  {k:'tap',q:'One and many.<br>Many stars → One ___',opts:['star','stars','stares'],a:0,hint:'For one, take away the "s".',yes:'Twinkle! One star.'},
-  {k:'tap',q:'One and many.<br>Three boxes → One ___',opts:['boxe','boxes','box'],a:2,hint:'Box becomes boxes. Take away "es" for one.',yes:'Yes! One box.'},
-  {k:'order',q:'Make it a question! Tap the words in order.<br><i>She is a good singer.</i>',items:['Is','she','a good singer?'],hint:'A question starts with "Is".',yes:'Is she a good singer? Yes!'},
-  {k:'order',q:'Make it a question! Tap the words in order.<br><i>They are playing football.</i>',items:['Are','they','playing football?'],hint:'A question starts with "Are".',yes:'Are they playing football? Goal!'},
-  {k:'order',q:'Make it a question! Tap the words in order.<br><i>He is my brother.</i>',items:['Is','he','my brother?'],hint:'Move "is" to the front.',yes:'Is he my brother? Perfect!'},
-  {k:'order',q:'Make it a question! Tap the words in order.<br><i>The children are happy.</i>',items:['Are','the children','happy?'],hint:'Move "are" to the front.',yes:'Are the children happy? Yes, they are!'},
-  {k:'order',q:'Make it a question! Tap the words in order.<br><i>It is a beautiful flower.</i>',items:['Is','it','a beautiful flower?'],hint:'Move "is" to the front.',yes:'Is it a beautiful flower? Super!'}
- ]};
+(()=>{
+const $=s=>document.querySelector(s),card=$('#card'),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ANIMALS=['🐘','🦒','🦓','🦁','🐒','🐼','🐯','🐻','🦛','🦏','🐊','🐢','🦜','🦩','🐧','🐨','🦘','🐫','🦔','🐿️'];
+const GAJJU='<svg class="hlp" id="gj" viewBox="0 0 80 84" aria-hidden="true"><ellipse cx="16" cy="36" rx="14" ry="18" fill="#a9b9d6" stroke="#4b5d80" stroke-width="2.5"/><ellipse cx="64" cy="36" rx="14" ry="18" fill="#a9b9d6" stroke="#4b5d80" stroke-width="2.5"/><ellipse cx="17" cy="37" rx="7" ry="10" fill="#f5b6c8"/><ellipse cx="63" cy="37" rx="7" ry="10" fill="#f5b6c8"/><ellipse cx="40" cy="66" rx="22" ry="17" fill="#bccae3" stroke="#4b5d80" stroke-width="2.5"/><circle cx="40" cy="36" r="22" fill="#bccae3" stroke="#4b5d80" stroke-width="2.5"/><path d="M40 44q-2 16 6 24q4 4 8 0" fill="none" stroke="#4b5d80" stroke-width="7" stroke-linecap="round"/><path d="M40 44q-2 16 6 24q4 4 8 0" fill="none" stroke="#bccae3" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="32" r="4" fill="#fff"/><circle cx="48" cy="32" r="4" fill="#fff"/><circle cx="33" cy="33" r="2.2" fill="#1e3a2b"/><circle cx="49" cy="33" r="2.2" fill="#1e3a2b"/><circle cx="28" cy="42" r="3" fill="#f5b6c8"/><circle cx="52" cy="42" r="3" fill="#f5b6c8"/><path d="M30 14q10-8 20 0" fill="#ff8a1f" stroke="#c25e00" stroke-width="2"/></svg>';
+const helper=t=>`<div class="helper">${GAJJU}<div class="bubble" id="say">${t}</div></div>`;
+
+/* the four parts, each with a short moving demo */
+const SECS=[
+ {name:'Part 1 · is, am, are',head:'is · am · are',say:'Watch who is in the picture!',
+  demo:[['🐘','I','am'],['👧','one person','is'],['👧👦🧒','many people','are']]},
+ {name:'Part 2 · was, were',head:'was · were',say:'These words are for things that already happened. Let\'s go back in time!',
+  demo:[['🕰️','yesterday','was · were'],['🐕','one','was'],['🐕🐕🐕','many','were']]},
+ {name:'Part 3 · One and many',head:'One and many',say:'One thing, or lots of things? Watch the end of the word!',
+  demo:[['🍎','one apple','apple'],['🍎🍎🍎','many apples','apple<span class="sfx">s</span>'],['📦📦','many boxes','box<span class="sfx">es</span>']]},
+ {name:'Part 4 · Asking questions',head:'Asking questions',say:'To ask a question, the word <b>is</b> or <b>are</b> jumps to the front of the train!',
+  demo:[['🚂','She is happy.','statement'],['⤴️','is jumps to the front','Is she…'],['❓','Is she happy?','question']]}
+];
+
+/* her 20 questions, word for word */
+const QS=[
+ {sec:0,s:'She ___ my best friend.',opts:['is','am','are'],a:0,tag:'ONE person',cast:[['👧',40,58,80,'wave'],['💛',62,36,40,'bounce']],fx:'hearts',hint:'"She" is one person. One person → <b>is</b>.'},
+ {sec:0,s:'I ___ ready for school.',opts:['is','am','are'],a:1,tag:'I',cast:[['🐘',38,58,92,'bounce'],['🎒',62,66,58,'bounce'],['🏫',84,52,64,'']],hint:'"I" always goes with <b>am</b>.'},
+ {sec:0,s:'The flowers ___ beautiful.',opts:['is','am','are'],a:2,tag:'MANY flowers',cast:[['🌷',18,64,58,'grow'],['🌸',34,60,58,'grow'],['🌼',50,64,58,'grow'],['🌻',66,58,58,'grow'],['🌺',82,64,58,'grow']],hint:'"Flowers" means many. Many → <b>are</b>.'},
+ {sec:0,s:'He ___ a good boy.',opts:['is','am','are'],a:0,tag:'ONE person',cast:[['👦',42,58,84,'wave'],['⭐',64,34,44,'spin']],hint:'"He" is one person. One person → <b>is</b>.'},
+ {sec:0,s:'The children ___ playing outside.',opts:['is','am','are'],a:2,tag:'MANY children',cast:[['🧒',22,60,64,'bounce'],['👧',42,58,64,'bounce'],['👦',62,60,64,'bounce'],['⚽',82,70,40,'spin'],['🌳',90,40,60,'']],hint:'"Children" means many. Many → <b>are</b>.'},
+ {sec:1,s:'My mother ___ busy yesterday.',opts:['was','were'],a:0,when:'Yesterday',tag:'ONE person',cast:[['👩',36,58,84,'bounce'],['🍳',60,62,52,'shake'],['🧺',78,66,48,'shake']],hint:'One person, in the past → <b>was</b>.'},
+ {sec:1,s:'The boys ___ in the classroom.',opts:['was','were'],a:1,when:'This morning',tag:'MANY boys',cast:[['🏫',80,48,70,''],['👦',22,62,58,'bounce'],['👦',40,62,58,'bounce'],['👦',58,62,58,'bounce']],hint:'"Boys" means many. Many, in the past → <b>were</b>.'},
+ {sec:1,s:'It ___ a rainy day.',opts:['was','were'],a:0,when:'Yesterday',tag:'ONE day',cast:[['🌧️',40,30,70,'bounce'],['☂️',62,64,64,'spin'],['🐸',82,74,42,'bounce']],fx:'rain',hint:'"It" is one thing → <b>was</b>.'},
+ {sec:1,s:'We ___ at the zoo last Sunday.',opts:['was','were'],a:1,when:'Last Sunday',tag:'WE',cast:[['🧑‍🤝‍🧑',28,60,70,'bounce'],['🦒',58,52,70,'bounce'],['🦓',80,62,58,'bounce']],hint:'"We" always goes with <b>were</b>.'},
+ {sec:1,s:'The dogs ___ hungry.',opts:['was','were'],a:1,when:'Yesterday',tag:'MANY dogs',cast:[['🐕',24,60,64,'bounce'],['🐕',46,62,64,'bounce'],['🍖',70,68,44,'spin'],['🍖',84,68,44,'spin']],hint:'"Dogs" means many → <b>were</b>.'},
+ {sec:2,s:'One dog → Two ___',opts:['dog','dogs','doges'],a:1,L:['🐕',1,'one dog'],R:['🐕',2,'two ?'],word:['dog','s'],hint:'For many, just add <b>s</b>.'},
+ {sec:2,s:'Four apples → One ___',opts:['apples','apple','appl'],a:1,L:['🍎',4,'four apples'],R:['🍎',1,'one ?'],word:['apple',''],drop:'s',hint:'For one, take away the <b>s</b>.'},
+ {sec:2,s:'One pencil → Five ___',opts:['pencil','pencilies','pencils'],a:2,L:['✏️',1,'one pencil'],R:['✏️',5,'five ?'],word:['pencil','s'],hint:'For many, just add <b>s</b>.'},
+ {sec:2,s:'Many stars → One ___',opts:['star','stars','stares'],a:0,L:['⭐',7,'many stars'],R:['⭐',1,'one ?'],word:['star',''],drop:'s',hint:'For one, take away the <b>s</b>.'},
+ {sec:2,s:'Three boxes → One ___',opts:['boxe','boxes','box'],a:2,L:['📦',3,'three boxes'],R:['📦',1,'one ?'],word:['box',''],drop:'es',hint:'Box becomes box<b>es</b>. For one, take away <b>es</b>.'},
+ {sec:3,s:'She is a good singer.',w:['She','is','a good singer'],a:1,deco:'🎤',hint:'Which word jumps to the front? <b>is</b> or <b>are</b>!'},
+ {sec:3,s:'They are playing football.',w:['They','are','playing football'],a:1,deco:'⚽',hint:'Find <b>are</b> and send it to the front.'},
+ {sec:3,s:'He is my brother.',w:['He','is','my brother'],a:1,deco:'👦',hint:'Find <b>is</b> and send it to the front.'},
+ {sec:3,s:'The children are happy.',w:['The children','are','happy'],a:1,deco:'😄',hint:'Find <b>are</b> and send it to the front.'},
+ {sec:3,s:'It is a beautiful flower.',w:['It','is','a beautiful flower'],a:1,deco:'🌺',hint:'Find <b>is</b> and send it to the front.'}
+];
+const YES=['Yummy! Treat given!','Super!','Hooray!','You got it!','Well done!','Brilliant!'];
+
+/* sounds */
+let AC=null,SND=true;document.addEventListener('pointerdown',()=>{if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}},{once:true});
+function tone(f,d,t='sine',v=.12,w=0){if(!SND||!AC)return;const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime+w;o.type=t;o.frequency.setValueAtTime(f,n);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(AC.destination);o.start(n);o.stop(n+d)}
+const SFX={ok(){[523,659,784,1047].forEach((f,i)=>tone(f,.18,'triangle',.12,i*.08))},no(){tone(220,.25,'square',.06);tone(180,.3,'square',.05,.12)},pop(){tone(880,.08,'sine',.1)},whoosh(){[300,500,700,900].forEach((f,i)=>tone(f,.1,'sine',.06,i*.05))},cheer(){[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,.2,'triangle',.11,i*.11))}};
+$('#snd').onclick=e=>{SND=!SND;e.currentTarget.setAttribute('aria-pressed',SND)};
+
+/* read aloud: clear US female voice first, then Indian English */
+const SY=window.speechSynthesis;let READ=false,VOICE=null;
+function pickV(){if(!SY)return;const v=SY.getVoices(),f=/female|samantha|zira|aria|jenny|google us english|sfg|tpc|tpf|iob|iog|heera|veena|neerja/i;
+ VOICE=v.find(x=>/en.US/i.test(x.lang)&&/google us english/i.test(x.name))||v.find(x=>/en.US/i.test(x.lang)&&f.test(x.name))||v.find(x=>/en.US/i.test(x.lang))||v.find(x=>/en.IN/i.test(x.lang)&&f.test(x.name))||v.find(x=>/^en/i.test(x.lang))||null}
+if(SY){pickV();SY.onvoiceschanged=pickV}
+function speak(t){if(!SY||!READ)return;SY.cancel();const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,'').replace(/_{2,}/g,' blank ').replace(/→/g,', '));if(VOICE)u.voice=VOICE;u.lang=VOICE?VOICE.lang:'en-US';u.rate=.9;u.pitch=1.1;SY.speak(u)}
+$('#read').onclick=e=>{READ=!READ;e.currentTarget.setAttribute('aria-pressed',READ);if(READ)speak(card.querySelector('h1,h2,.bubble')?.textContent||'');else SY&&SY.cancel()};
+
+/* confetti */
+const cv=$('#fx'),cx=cv.getContext('2d');let parts=[],raf=0;
+function confetti(n=70){cv.width=innerWidth;cv.height=innerHeight;const C=['#ff8a1f','#2f9e5b','#ffd84d','#5ec8ff','#e5484d'];for(let i=0;i<n;i++)parts.push({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*13-4,r:Math.random()*6+4,c:C[i%5],a:Math.random()*6,l:90});if(!raf)raf=requestAnimationFrame(step)}
+function step(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.l-->0);parts.forEach(p=>{p.vy+=.4;p.x+=p.vx;p.y+=p.vy;p.a+=.2;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()});raf=parts.length?requestAnimationFrame(step):0;if(!raf)cx.clearRect(0,0,cv.width,cv.height)}
+
+/* progress: one animal fed per question */
+$('#zoo').innerHTML=ANIMALS.map(a=>`<span>${a}</span>`).join('');
+const feed=i=>{const s=$('#zoo').children[i];if(s&&!s.classList.contains('fed')){s.classList.add('fed');SFX.pop()}};
+let first=0,cur=0,tries=0,done=false;
+const say=(t,m)=>{$('#say').innerHTML=t;const g=$('#gj');if(g&&m){g.classList.remove('happy','hmm');void g.offsetWidth;g.classList.add(m)}};
+
+function cover(){card.innerHTML=`<div class="top"><span class="pill">CSDAV Worksheet · Std 1 · English</span><span class="pill">Grammar</span></div><h1>Gajju's Word Zoo</h1>
+ <div class="scene s0" style="height:210px"><span class="act in" style="left:22%;top:58%;font-size:96px">🐘</span><span class="act in" style="left:46%;top:60%;font-size:60px;animation-delay:.2s">🦒</span><span class="act in" style="left:64%;top:62%;font-size:56px;animation-delay:.35s">🦓</span><span class="act in" style="left:82%;top:60%;font-size:60px;animation-delay:.5s">🦁</span></div>
+ ${helper("Hello! I'm Gajju, the baby elephant. Twenty hungry animals are waiting. Get each word right and you feed one of them!")}
+ <div class="nav"><button class="go alt" id="start">Let's go to the zoo!</button><button class="go ghost" id="pr">Print a paper copy</button></div><p class="note" id="msg"></p>`;
+ $('#start').onclick=()=>{SFX.whoosh();intro(0)};$('#pr').onclick=printIt}
+
+function intro(k){const S=SECS[k];card.innerHTML=`<div class="top"><span class="pill">${S.name}</span></div><h1 style="font-size:clamp(34px,5.5vw,54px)">${S.head}</h1>
+ <div class="demo">${S.demo.map(d=>`<div class="row"><span class="em">${d[0]}</span><span class="x">${d[1]}</span><span class="x">→</span><span class="w">${d[2]}</span></div>`).join('')}</div>
+ ${helper(S.say)}<div class="nav"><button class="go alt" id="go">Start Part ${k+1}</button></div>`;
+ [...card.querySelectorAll('.row')].forEach((r,i)=>setTimeout(()=>{r.classList.add('on');SFX.pop()},350+i*900));
+ speak(S.head+'. '+S.say);
+ $('#go').onclick=()=>ask(QS.findIndex(q=>q.sec===k))}
+
+function scene(Q){
+ if(Q.sec<2){let h=Q.cast.map((c,i)=>`<span class="act in ${c[4]}" style="left:${c[1]}%;top:${c[2]}%;font-size:${c[3]}px;animation-delay:${i*.12}s">${c[0]}</span>`).join('');
+  if(Q.when)h+=`<div class="when"><span class="clk">🕰️</span>${Q.when}</div>`;
+  return h+`<div class="tag" id="tag">${Q.tag}</div>`}
+ if(Q.sec===2){const L=Q.L,R=Q.R,row=(e,n,cls)=>`<div class="objs ${cls}" id="${cls?'R':'L'}">${Array.from({length:n},(_,i)=>`<span class="pop" style="animation-delay:${i*.08}s">${e}</span>`).join('')}</div>`;
+  return `<div class="tray">${row(L[0],L[1],'')}<b>${L[2]}</b></div><div class="arrow">➜</div><div class="tray">${row(R[0],R[1],'ghost')}<b id="rl">${R[2]}</b></div>`}
+ return `<div class="track"></div><div class="train" id="train"><span class="eng">🚂</span>${Q.w.map((w,j)=>`<button class="car" data-j="${j}">${esc(w)}</button>`).join('')}<span class="car end" id="end">.</span></div><span class="act" style="left:90%;top:18%;font-size:40px">${Q.deco}</span>`}
+
+function ask(i){cur=i;tries=0;done=false;const Q=QS[i];
+ const sent=Q.sec===3?'Make it a question! Tap the word that jumps to the front.':Q.s.replace('___','<span class="blank" id="bl">?</span>');
+ card.innerHTML=`<div class="top"><span class="pill">${SECS[Q.sec].name}</span><span class="pill">Question ${i+1} of ${QS.length}</span></div>
+ <div class="scene s${Q.sec}" id="scene">${scene(Q)}</div><h2 class="sent" id="sent">${Q.sec===3?`<span style="font-size:.7em">${esc(Q.s)}</span><br>`:''}${sent}</h2>
+ <div class="opts">${Q.opts?Q.opts.map((o,j)=>`<button class="op" data-j="${j}">${o}</button>`).join(''):''}</div>
+ ${helper(Q.sec===3?'Which word jumps to the front of the train?':'Read it aloud. Which word sounds right?')}<div class="nav"><button class="go" id="nx" hidden>${i===QS.length-1?'See my zoo!':'Next ➜'}</button></div>`;
+ if(Q.fx==='rain'||Q.sec===1&&Q.when&&Q.s.includes('rainy')){}
+ card.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>pick(b,+b.dataset.j));
+ $('#nx').onclick=()=>{SFX.whoosh();const n=i+1;if(n>=QS.length)return end();if(QS[n].sec!==Q.sec)intro(QS[n].sec);else ask(n)};
+ speak(Q.sec===3?Q.s+'. Make it a question!':Q.s)}
+
+function pick(b,j){if(done)return;const Q=QS[cur],sc=$('#scene');
+ if(j!==Q.a){tries++;SFX.no();b.classList.remove('no');void b.offsetWidth;b.classList.add('no');say(Q.hint,'hmm');speak(Q.hint);const t=$('#tag');if(t)t.classList.add('show');return}
+ done=true;if(!tries)first++;b.classList.add('right');SFX.ok();feed(cur);sc.classList.add('win');
+ let full;
+ if(Q.sec<2){const bl=$('#bl');bl.textContent=Q.opts[Q.a];bl.classList.add('fill');full=Q.s.replace('___',Q.opts[Q.a]);
+  const t=$('#tag');if(t)t.classList.add('show');
+  if(Q.fx==='hearts')for(let k=0;k<6;k++){const h=document.createElement('span');h.className='heart';h.textContent=['💛','💖','💜'][k%3];h.style.left=(30+k*8)+'%';h.style.top='60%';h.style.animationDelay=k*.12+'s';sc.appendChild(h)}
+  if(Q.fx==='rain')for(let k=0;k<26;k++){const d=document.createElement('span');d.className='drop';d.style.left=Math.random()*100+'%';d.style.animationDelay=Math.random()+'s';sc.appendChild(d)}}
+ if(Q.sec===2){const bl=$('#bl');bl.innerHTML=Q.word[0]+(Q.word[1]?`<span class="sfx">${Q.word[1]}</span>`:'');bl.classList.add('fill');$('#rl').textContent=Q.R[2].replace('?',Q.opts[Q.a]);
+  if(Q.drop){const L=[...$('#L').children];L.slice(1).forEach((s,k)=>{s.style.animationDelay=k*.12+'s';s.classList.add('bye')});const lb=$('#L').nextElementSibling;lb.innerHTML=lb.textContent.replace(new RegExp(Q.drop+'$'),`<span class="sfx">${Q.drop}</span>`)}
+  full=Q.s.replace('___',Q.opts[Q.a])}
+ if(Q.sec===3){const cars=[...card.querySelectorAll('.car[data-j]')],v=cars[Q.a];v.classList.add('lift');SFX.whoosh();
+  const w=Q.w,q=[w[Q.a][0].toUpperCase()+w[Q.a].slice(1),w[0]==='I'?'I':w[0][0].toLowerCase()+w[0].slice(1),...w.filter((x,k)=>k!==0&&k!==Q.a)];full=q.join(' ')+'?';
+  setTimeout(()=>{$('#train').innerHTML=`<span class="eng">🚂</span>`+q.map((x,k)=>`<span class="car${k===0?' land':''}">${esc(x)}</span>`).join('')+'<span class="car end q">?</span>';$('#sent').innerHTML=`<span class="blank fill" style="border:0">${esc(full)}</span>`;SFX.pop()},650)}
+ if(Q.sec<3)$('#sent').dataset.full=full;
+ say(`${YES[cur%YES.length]} <b>${esc(full)}</b>`,'happy');speak(full);confetti(40);$('#nx').hidden=false;$('#nx').focus({preventScroll:true})}
+
+function end(){const n=QS.length,st=first>=18?3:first>=12?2:1;SFX.cheer();confetti(160);
+ card.innerHTML=`<div class="top"><span class="pill">All done!</span></div><h1>The zoo is happy!</h1>
+ <div class="scene s0" style="height:200px">${ANIMALS.slice(0,10).map((a,k)=>`<span class="act in bounce" style="left:${6+k*9.6}%;top:${50+(k%2)*16}%;font-size:46px;animation-delay:${k*.08}s">${a}</span>`).join('')}</div>
+ <div class="stars">${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</div><h2 class="sent">Right on the first try: ${first} / ${n}</h2>
+ ${helper(st===3?'You fed every animal! You are a grammar zookeeper!':st===2?'Great job! Play again to get all three stars.':'Good try! The animals would love another round.')}
+ <div class="nav"><button class="go alt" id="again">Play again</button><button class="go ghost" id="pr">Print a paper copy</button></div><p class="note" id="msg"></p>`;
+ card.querySelector('.scene').classList.add('win');
+ $('#again').onclick=()=>{first=0;[...$('#zoo').children].forEach(s=>s.classList.remove('fed'));intro(0)};$('#pr').onclick=printIt}
+
+function printIt(){const sec=k=>QS.filter(q=>q.sec===k);
+ const html=`<h1 style="margin:0">Gajju's Word Zoo</h1><p>CSDAV Worksheet · Std 1 · English · Grammar</p><p>Name: ______________________ &nbsp; Date: ____________</p>
+ <h3>I. Fill in the blanks with is, am, or are.</h3><ol>${sec(0).map(q=>`<li>${esc(q.s).replace('___','__________')}</li>`).join('')}</ol>
+ <h3>II. Fill in the blanks with was or were.</h3><ol>${sec(1).map(q=>`<li>${esc(q.s).replace('___','__________')}</li>`).join('')}</ol>
+ <h3>III. Write the singular / plural noun for each.</h3><ol>${sec(2).map(q=>`<li>${esc(q.s).replace('___','__________________')}</li>`).join('')}</ol>
+ <h3>IV. Rewrite each sentence into a question.</h3><ol>${sec(3).map(q=>`<li>${esc(q.s)}<br>_______________________________________________</li>`).join('')}</ol>`;
+ try{const p=window.open('','_blank');if(!p)throw 0;p.document.write(`<html><head><title>Worksheet</title><style>body{font:17px/1.9 sans-serif;padding:30px}</style></head><body>${html}<script>print()<\/script></body></html>`);p.document.close()}catch(e){const m=$('#msg');if(m)m.textContent='Printing works on the school website. Open this worksheet there to print it.'}}
+
+cover();
+})();
 </script>
-<script src="engine.js"></script>
 </body></html>
