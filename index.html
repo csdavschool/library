@@ -1161,7 +1161,7 @@ function build(){
   if(group){scene.remove(group);dispose(group)}
   group=new THREE.Group();scene.add(group);meshes=[];hovered=null;selMesh=null;$('#card').hidden=true;
   // one continuous run of books; groups meet at a brass bookend and get a label on the shelf edge
-  const seq=[];groups().forEach((g,gi)=>{const ents=toEnts(g.items);if(!ents.length)return;ents[0].gw=ents.reduce((a,e)=>a+e.w,0);if(seq.length)seq.push(g.brk?{brk:true,w:0}:{end:true,w:.2});if(g.label)ents[0].label={text:g.label,count:g.items.length};seq.push(...ents)});
+  const seq=[];groups().forEach((g,gi)=>{const ents=toEnts(g.items);if(!ents.length)return;if(ROOM==='ws'&&g.label){const mw=.064*g.label.length+.3,have=ents.reduce((a,e)=>a+e.w,0);if(have<mw)ents.push({pad:true,w:mw-have})}ents[0].gw=ents.reduce((a,e)=>a+e.w,0);if(seq.length)seq.push(g.brk?{brk:true,w:0}:{end:true,w:.2});if(g.label)ents[0].label={text:g.label,count:g.items.length};seq.push(...ents)});
   // a vase with a sprig every few feet of books
   {const n=Math.max(1,Math.round(seq.reduce((a,e)=>a+e.w,0)/6)),tot=seq.length;for(let k=n;k>=1;k--)seq.splice(Math.round(tot*k/(n+1)),0,{vase:true,w:.58})}
   const Wt=seq.reduce((a,e)=>a+e.w,0),asp=(stage.clientWidth||1200)/(stage.clientHeight||800);
@@ -1187,6 +1187,7 @@ function build(){
       if(e.label)labels.push({x:px,y:base,...e.label});
       if(e.book){const s=e.book.s,m=bookMesh(e.book),jr=rng(s.seed+11),z=DEPTH/2-s.d/2-.04-jr()*jr()*.08;m.position.set(px+s.t/2,base+s.h/2,z);m.rotation.z=(jr()-.5)*.012;m.userData={idx:e.book.i,z,y:m.position.y};group.add(m);meshes.push(m);last={m,s,left:px};px+=e.w}
       else if(e.stack){let y=base;e.stack.forEach(q=>{const s=q.s,m=bookMesh(q),z=DEPTH/2-s.d/2-.04;m.rotation.z=Math.PI/2;m.position.set(px+e.w/2+(r()-.5)*.05,y+s.t/2,z);m.userData={idx:q.i,z,y:m.position.y};meshes.push(m);y+=s.t;group.add(m)});px+=e.w;last=null}
+      else if(e.pad){px+=e.w}
       else if(e.vase){group.add(vase(px+e.w/2,base,r));px+=e.w;last=null}
       else if(ROOM==='ws'){group.add(partition(px+e.w/2,base));px+=e.w;last=null}
       else{group.add(bookend(px+.1,base));px+=e.w;last=null}
@@ -1411,7 +1412,7 @@ function tick(){
     const tz=u.z+(sel?.55:hv?.16:0),ty=u.y+(sel?.08:0),tr=sel?-.35:0;
     m.position.z+=(tz-m.position.z)*k;m.position.y+=(ty-m.position.y)*k;m.rotation.y+=(tr-m.rotation.y)*k});
   controls.update();renderer.render(scene,camera);
-  const w=stage.clientWidth,h=stage.clientHeight,sc=Math.min(1.15,Math.max(.75,h/760));
+  const w=stage.clientWidth,h=stage.clientHeight,sc=Math.min(1.15,Math.max(.62,Math.min(h/760,w/640)));
   let prev=null;plates.forEach(p=>{pv3.copy(p.p).project(camera);let x=(pv3.x+1)/2*w;const y=(1-pv3.y)/2*h;if(prev&&Math.abs(prev.y-y)<4&&x<prev.r+6)x=prev.r+6;if(!p.wd)p.wd=p.el.offsetWidth;pv3.copy(p.e).project(camera);const xr=(pv3.x+1)/2*w;if(x+p.wd*sc>xr)x=xr-p.wd*sc;p.el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translateY(-50%) scale(${sc})`;prev={y,r:x+p.wd*sc}});
   requestAnimationFrame(tick);
 }
